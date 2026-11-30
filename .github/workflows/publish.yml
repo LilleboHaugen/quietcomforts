@@ -6,6 +6,11 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      upload:
+        description: Upload this version too (off = only update the project page)
+        type: boolean
+        default: true
 
 jobs:
   modrinth:
@@ -27,7 +32,7 @@ jobs:
       - name: build
         run: ./gradlew build
       - name: publish to Modrinth
-        if: env.MODRINTH_TOKEN != ''
+        if: env.MODRINTH_TOKEN != '' && (github.event_name != 'workflow_dispatch' || inputs.upload)
         run: ./gradlew modrinth --no-configuration-cache
       - name: update the Modrinth project page from MODRINTH.md
         if: env.MODRINTH_TOKEN != ''
