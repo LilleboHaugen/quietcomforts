@@ -19,6 +19,15 @@ loom {
 			vmArg "-Dmixin.debug.verify=true"
 			runDir "run-audit"
 		}
+		// ./gradlew runAuditServer — the same on a dedicated server: proves nothing client-only loads there.
+		auditServer {
+			server()
+			name = "Mixin audit (server)"
+			vmArg "-Dquietcomforts.audit=true"
+			vmArg "-Dmixin.debug.verify=true"
+			programArg "--nogui"
+			runDir "run-audit-server"
+		}
 	}
 
 	mods {

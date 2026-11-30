@@ -41,3 +41,4 @@ replay_*.log
 
 run/
 run-audit/
+run-audit-server/

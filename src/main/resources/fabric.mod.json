@@ -5,9 +5,14 @@
 	"name": "Quiet Comforts",
 	"description": "Small comforts, light gameplay tweaks, and a few fixes and performance features. Everything is off until you turn it on.",
 	"authors": [
-		"Quiet Comforts"
+		"LilleboHaugen"
 	],
-	"license": "All-Rights-Reserved",
+	"contact": {
+		"homepage": "https://github.com/LilleboHaugen/quietcomforts",
+		"sources": "https://github.com/LilleboHaugen/quietcomforts",
+		"issues": "https://github.com/LilleboHaugen/quietcomforts/issues"
+	},
+	"license": "CC0-1.0",
 	"icon": "assets/quietcomforts/icon.png",
 	"environment": "*",
 	"entrypoints": {
@@ -25,7 +30,7 @@
 		"fabricloader": ">=0.18.0",
 		"minecraft": "~26.3",
 		"java": ">=25",
-		"fabric-api": "*"
+		"fabric-api": ">=0.166.2"
 	},
 	"mixins": [
 		"quietcomforts.mixins.json",
@@ -35,7 +40,7 @@
 		}
 	],
 	"recommends": {
-		"yet_another_config_lib_v3": "*",
-		"modmenu": "*"
+		"yet_another_config_lib_v3": ">=3.9.7",
+		"modmenu": ">=21.0.1"
 	}
 }

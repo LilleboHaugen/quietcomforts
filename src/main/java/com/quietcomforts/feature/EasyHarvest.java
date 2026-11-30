@@ -48,12 +48,15 @@ import java.util.List;
  *
  * <p>The client only predicts the harvest (arm swing) from its own copy of the config; the server decides.
  *
- * <p>Tags (data packs can extend them): {@code quietcomforts:easy_harvest/blacklist} blocks that are never harvested,
+ * <p>In creative mode a harvest drops nothing and leaves no stats or tool wear, like breaking a block there, but still
+ * replants.
+ *
+ * <p>Tags (data packs can extend them): {@code quietcomforts:easy_harvest/never_harvest} blocks that are never harvested,
  * {@code .../hoe_never_required}, {@code .../no_area} (only harvested one at a time), and the hoe tiers
  * {@code .../low_tier_hoes}, {@code .../mid_tier_hoes}, {@code .../high_tier_hoes}.
  */
 public final class EasyHarvest {
-	public static final TagKey<Block> BLACKLIST = blockTag("blacklist");
+	public static final TagKey<Block> NEVER_HARVEST = blockTag("never_harvest");
 	public static final TagKey<Block> HOE_NEVER_REQUIRED = blockTag("hoe_never_required");
 	public static final TagKey<Block> NO_AREA = blockTag("no_area");
 	public static final TagKey<Item> LOW_TIER_HOES = itemTag("low_tier_hoes");
@@ -96,7 +99,7 @@ public final class EasyHarvest {
 	}
 
 	private static boolean canHarvestWith(BlockState state, ItemStack held, QcConfig.EasyHarvest config) {
-		return !state.is(BLACKLIST) && (!config.requireHoe || state.is(HOE_NEVER_REQUIRED) || isHoe(held));
+		return !state.is(NEVER_HARVEST) && (!config.requireHoe || state.is(HOE_NEVER_REQUIRED) || isHoe(held));
 	}
 
 	/** Adventure-mode players (and anyone else who can't break the block) can't harvest it. */
@@ -150,10 +153,11 @@ public final class EasyHarvest {
 			return false;
 		}
 		ItemStack tool = player.getItemInHand(hand);
-		boolean seedKept = dropLoot(level, player, pos, state, tool, true);
+		// Creative drops nothing, as when breaking a block there, but the crop is still replanted.
+		boolean seedKept = player.preventsBlockDrops() || dropLoot(level, player, pos, state, tool, true);
 		level.levelEvent(null, LevelEvent.PARTICLES_AND_SOUND_DESTROY_BLOCK, pos, Block.getId(state));
 		level.gameEvent(player, GameEvent.BLOCK_DESTROY, pos);
-		if (seedKept || player.getAbilities().instabuild) {
+		if (seedKept) {
 			BlockState replanted = replantState(state);
 			level.setBlockAndUpdate(pos, replanted);
 			level.playSound(null, pos, state.getBlock() instanceof NetherWartBlock ? SoundEvents.NETHER_WART_PLANTED : SoundEvents.CROP_PLANTED,
@@ -187,23 +191,30 @@ public final class EasyHarvest {
 				return InteractionResult.FAIL;
 			}
 			ItemStack tool = player.getItemInHand(hand);
-			dropLoot(serverLevel, player, cut, cutState, tool, false);
+			if (!player.preventsBlockDrops()) {
+				dropLoot(serverLevel, player, cut, cutState, tool, false);
+			}
 			serverLevel.destroyBlock(cut, false, player);
 			finish(serverLevel, player, hand, cut, cutState, tool);
 		}
 		return InteractionResult.SUCCESS;
 	}
 
-	/** Stats, hoe durability, a little hunger and Fabric's after-break event, shared by every harvest. */
+	/**
+	 * Stats, hoe durability, a little hunger and Fabric's after-break event, shared by every harvest. In creative only
+	 * the event fires, as when vanilla breaks a block there.
+	 */
 	private static void finish(ServerLevel level, Player player, InteractionHand hand, BlockPos pos, BlockState state, ItemStack tool) {
-		player.awardStat(Stats.BLOCK_MINED.get(state.getBlock()));
-		if (!tool.isEmpty()) {
-			player.awardStat(Stats.ITEM_USED.get(tool.getItem()));
+		if (!player.preventsBlockDrops()) {
+			player.awardStat(Stats.BLOCK_MINED.get(state.getBlock()));
+			if (!tool.isEmpty()) {
+				player.awardStat(Stats.ITEM_USED.get(tool.getItem()));
+			}
+			if (isHoe(tool)) {
+				tool.hurtAndBreak(1, player, hand);
+			}
+			player.causeFoodExhaustion(EXHAUSTION);
 		}
-		if (isHoe(tool)) {
-			tool.hurtAndBreak(1, player, hand);
-		}
-		player.causeFoodExhaustion(EXHAUSTION);
 		BlockEntity blockEntity = level.getBlockEntity(pos);
 		PlayerBlockBreakEvents.AFTER.invoker().afterBlockBreak(level, player, pos, state, blockEntity);
 	}
@@ -260,7 +271,7 @@ public final class EasyHarvest {
 		return block instanceof NetherWartBlock && state.getValue(NetherWartBlock.AGE) >= NetherWartBlock.MAX_AGE;
 	}
 
-	/** Sets only the age, so extra properties survive (Farmer's Delight tomatoes keep their rope). */
+	/** Sets only the age, so any other properties a crop has (including modded ones) survive the replant. */
 	private static BlockState replantState(BlockState state) {
 		Block block = state.getBlock();
 		if (block instanceof CropBlock crop) {

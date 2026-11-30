@@ -11,7 +11,12 @@ import java.util.List;
  * edits a copy and {@link ConfigManager#apply} swaps it in.
  */
 public final class QcConfig {
-	// Gameplay
+	/** Format of this file. Bump it when a field is renamed or changes meaning, and migrate in {@link ConfigManager}. */
+	public static final int CURRENT_VERSION = 1;
+
+	public int configVersion = CURRENT_VERSION;
+
+	// One field per feature; the settings screen puts each in its tab (Comforts, Tweaks, Fixes & Performance).
 	public Toggle sturdyFarmland = new Toggle();
 	public EasyHarvest easyHarvest = new EasyHarvest();
 	public RainBoost rainBoost = new RainBoost();
@@ -22,8 +27,6 @@ public final class QcConfig {
 	public Toggle mergeXpOrbs = new Toggle();
 	public AttributeLimits attributeLimits = new AttributeLimits();
 	public HandRestock handRestock = new HandRestock();
-
-	// Interface
 	public DurabilityTooltips durabilityTooltips = new DurabilityTooltips();
 	public Toggle swingThroughGrass = new Toggle();
 	public Toggle skipExperimentalWarning = new Toggle();

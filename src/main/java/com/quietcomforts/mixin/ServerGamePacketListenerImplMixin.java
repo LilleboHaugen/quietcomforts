@@ -38,7 +38,7 @@ abstract class ServerGamePacketListenerImplMixin {
 	@Inject(method = "handleUseItem", at = @At(value = "INVOKE", target = ON_SERVER_THREAD, shift = At.Shift.AFTER))
 	private void quietcomforts$beforeUseItem(ServerboundUseItemPacket packet, CallbackInfo ci, @Share("hands") LocalRef<HandRestock.Snapshot> hands) {
 		PlayerActions.enter();
-		hands.set(HandRestock.beforeAction(player, false));
+		hands.set(HandRestock.beforeAction(player));
 	}
 
 	@Inject(method = "handleUseItem", at = @At("RETURN"))
@@ -50,7 +50,7 @@ abstract class ServerGamePacketListenerImplMixin {
 	@Inject(method = "handleUseItemOn", at = @At(value = "INVOKE", target = ON_SERVER_THREAD, shift = At.Shift.AFTER))
 	private void quietcomforts$beforeUseItemOn(ServerboundUseItemOnPacket packet, CallbackInfo ci, @Share("hands") LocalRef<HandRestock.Snapshot> hands) {
 		PlayerActions.enter();
-		hands.set(HandRestock.beforeAction(player, false));
+		hands.set(HandRestock.beforeAction(player));
 	}
 
 	@Inject(method = "handleUseItemOn", at = @At("RETURN"))
@@ -62,7 +62,7 @@ abstract class ServerGamePacketListenerImplMixin {
 	@Inject(method = "handleInteract", at = @At(value = "INVOKE", target = ON_SERVER_THREAD, shift = At.Shift.AFTER))
 	private void quietcomforts$beforeInteract(ServerboundInteractPacket packet, CallbackInfo ci, @Share("hands") LocalRef<HandRestock.Snapshot> hands) {
 		PlayerActions.enter();
-		hands.set(HandRestock.beforeAction(player, false));
+		hands.set(HandRestock.beforeAction(player));
 	}
 
 	@Inject(method = "handleInteract", at = @At("RETURN"))
@@ -76,7 +76,7 @@ abstract class ServerGamePacketListenerImplMixin {
 		PlayerActions.enter();
 		// Only drops and releasing a used item (bow, trident...) can use up a held item; swapping hands must not count.
 		switch (packet.getAction()) {
-			case DROP_ITEM, DROP_ALL_ITEMS, RELEASE_USE_ITEM -> hands.set(HandRestock.beforeAction(player, false));
+			case DROP_ITEM, DROP_ALL_ITEMS, RELEASE_USE_ITEM -> hands.set(HandRestock.beforeAction(player));
 			default -> hands.set(null);
 		}
 	}

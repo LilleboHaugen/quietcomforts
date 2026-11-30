@@ -25,7 +25,7 @@ public final class HandRestock {
 	private static @Nullable ServerPlayer playerInAction;
 
 	/** What was in the player's hands before an action. */
-	public record Snapshot(ServerPlayer player, ItemStack mainHand, ItemStack offHand, int selectedSlot, boolean drop, @Nullable ServerPlayer previous) {
+	public record Snapshot(ServerPlayer player, ItemStack mainHand, ItemStack offHand, int selectedSlot, @Nullable ServerPlayer previous) {
 	}
 
 	private HandRestock() {
@@ -37,7 +37,7 @@ public final class HandRestock {
 	}
 
 	/** Called when the server starts handling one of the player's actions. Pair every call with {@link #afterAction}. */
-	public static @Nullable Snapshot beforeAction(ServerPlayer player, boolean drop) {
+	public static @Nullable Snapshot beforeAction(ServerPlayer player) {
 		if (!appliesTo(player)) {
 			return null;
 		}
@@ -47,7 +47,6 @@ public final class HandRestock {
 			main.getCount() == 1 ? main.copy() : ItemStack.EMPTY, // only a last item can be "used up"
 			off.getCount() == 1 ? off.copy() : ItemStack.EMPTY,
 			player.getInventory().getSelectedSlot(),
-			drop,
 			playerInAction);
 		playerInAction = player;
 		return snapshot;
@@ -65,9 +64,7 @@ public final class HandRestock {
 		if (player.getInventory().getSelectedSlot() == before.selectedSlot()) {
 			restock(player, InteractionHand.MAIN_HAND, before.mainHand());
 		}
-		if (!before.drop()) {
-			restock(player, InteractionHand.OFF_HAND, before.offHand());
-		}
+		restock(player, InteractionHand.OFF_HAND, before.offHand());
 	}
 
 	/**

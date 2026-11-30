@@ -109,6 +109,8 @@ public final class ConfigManager {
 	 */
 	private static QcConfig sanitize(QcConfig c) {
 		QcConfig d = new QcConfig();
+		// No migrations yet: version 1 is the first released format. Files from before it read the same way.
+		c.configVersion = QcConfig.CURRENT_VERSION;
 		c.sturdyFarmland = Objects.requireNonNullElse(c.sturdyFarmland, d.sturdyFarmland);
 		c.easyHarvest = Objects.requireNonNullElse(c.easyHarvest, d.easyHarvest);
 		c.quickLeafDecay = Objects.requireNonNullElse(c.quickLeafDecay, d.quickLeafDecay);

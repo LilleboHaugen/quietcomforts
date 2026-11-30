@@ -128,7 +128,7 @@ public final class TrashCan {
 
 	/** Client to server: the button ({@link #BUTTON}) or the trash key over a menu slot index. */
 	public record TrashRequest(int containerId, int slot) implements CustomPacketPayload {
-		public static final Type<TrashRequest> TYPE = new Type<>(Identifier.fromNamespaceAndPath(QuietComforts.MOD_ID, "trash"));
+		public static final Type<TrashRequest> TYPE = new Type<>(Identifier.fromNamespaceAndPath(QuietComforts.MOD_ID, "trash_can"));
 		public static final StreamCodec<RegistryFriendlyByteBuf, TrashRequest> CODEC = StreamCodec.composite(
 			ByteBufCodecs.VAR_INT, TrashRequest::containerId,
 			ByteBufCodecs.VAR_INT, TrashRequest::slot,

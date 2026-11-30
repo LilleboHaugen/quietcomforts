@@ -32,7 +32,7 @@ import java.util.UUID;
  */
 public final class TidyDespawning {
 	public static final AttachmentType<DespawnState> STATE = AttachmentRegistry.create(
-		Identifier.fromNamespaceAndPath(QuietComforts.MOD_ID, "despawn"),
+		Identifier.fromNamespaceAndPath(QuietComforts.MOD_ID, "tidy_despawning"),
 		builder -> builder.persistent(DespawnState.CODEC).copyOnDeath());
 
 	/** How long a "keep" decision is reused. Far-away despawn attempts happen every tick, so this saves real work. */

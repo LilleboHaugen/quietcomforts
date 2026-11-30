@@ -58,8 +58,12 @@ gameplay changes) and **Fixes & Performance** (vanilla annoyances, lag, limits).
 ```bash
 ./gradlew build -q --console=plain 2>&1 | grep -E 'error:' -A2
 ./gradlew runAudit --console=plain 2>&1 | grep -E 'audit passed|Error|Exception' | head
+./gradlew runAuditServer --console=plain 2>&1 | grep -E 'audit passed|Error|Exception' | head
 ```
-`runAudit` applies every mixin and exits; both must pass. To test in game, bump `version` in `gradle.properties`, then:
+`runAudit` (client) and `runAuditServer` (dedicated server) apply every mixin and exit; all three must pass.
+Ids that are saved or sent (attachments, packets, tags, config field names) are frozen since 1.0.0; renaming a
+config field means bumping `QcConfig.CURRENT_VERSION` and migrating in `ConfigManager.sanitize`. Note changes in
+`CHANGELOG.md`. To test in game, bump `version` in `gradle.properties`, then:
 ```bash
 P="$HOME/Library/Application Support/ModrinthApp/profiles/Custom Mod (1)/mods"; rm "$P"/quietcomforts-*.jar; cp build/libs/quietcomforts-<version>.jar "$P/"
 ```

@@ -35,4 +35,10 @@ Needs JDK 25.
 ```bash
 ./gradlew build          # jar in build/libs
 ./gradlew runAudit       # applies every mixin to 26.3 and exits; fails if a hook no longer fits
+./gradlew runAuditServer # the same on a dedicated server
 ```
+
+## License
+
+Quiet Comforts is open source and dedicated to the public domain under [CC0 1.0](LICENSE): use, change and share it
+however you like. Source and issues: <https://github.com/LilleboHaugen/quietcomforts>.

@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class ServerPlayerMixin {
 	@Inject(method = "completeUsingItem", at = @At("HEAD"))
 	private void quietcomforts$beforeFinishUsing(CallbackInfo ci, @Share("hands") LocalRef<HandRestock.Snapshot> hands) {
-		hands.set(HandRestock.beforeAction((ServerPlayer) (Object) this, false));
+		hands.set(HandRestock.beforeAction((ServerPlayer) (Object) this));
 	}
 
 	@Inject(method = "completeUsingItem", at = @At("RETURN"))
