@@ -1,0 +1,34 @@
+# Publishes a version to Modrinth when a GitHub release is published, or when run by hand from the Actions tab.
+# Needs the repository secret MODRINTH_TOKEN; without it the publish step is skipped.
+
+name: publish
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  modrinth:
+    runs-on: ubuntu-24.04
+    env:
+      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: validate gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: make gradle wrapper executable
+        run: chmod +x ./gradlew
+      - name: build
+        run: ./gradlew build
+      - name: publish to Modrinth
+        if: env.MODRINTH_TOKEN != ''
+        run: ./gradlew modrinth --no-configuration-cache
+      - name: no token
+        if: env.MODRINTH_TOKEN == ''
+        run: echo "::warning::MODRINTH_TOKEN secret is not set; nothing was published."
