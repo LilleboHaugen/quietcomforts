@@ -1,0 +1,59 @@
+# Quiet Comforts
+
+Fabric mod for Minecraft 26.3 (Java 25, Fabric API 0.166.2+26.3, MixinExtras, YACL + Mod Menu for settings).
+Small QoL features, all off by default. Mod id `quietcomforts`, package `com.quietcomforts`.
+
+## Rules
+- Our own mod: don't copy other mods' names, wording, commands, translations or data formats. English only.
+- Settings stay simple: an on/off switch and at most ~3 options per feature.
+- A feature that's off does no work and saves no data.
+- Propose before building large or visual features. Don't commit unless asked.
+
+## Layout
+- `src/main/java/com/quietcomforts/`: `QuietComforts` (init), `config/` (QcConfig = all settings, ConfigManager),
+  `feature/` (logic, one class per feature), `mixin/` (hooks that call into features), `util/`.
+- `src/client/java/com/quietcomforts/client/`: client init, `config/ConfigScreen` (YACL), client `feature/`, `mixin/`.
+- Mixins are registered in `quietcomforts.mixins.json` / `quietcomforts.client.mixins.json`.
+- Text: `src/main/resources/assets/quietcomforts/lang/en_us.json`. `docs/` is history; skip it.
+
+## Features
+| Feature | Config field | Files |
+|---|---|---|
+| Sturdy Farmland | `sturdyFarmland` | mixin/FarmlandBlockMixin |
+| Easy Harvest | `easyHarvest` | feature/EasyHarvest, tags in `data/quietcomforts/tags/*/easy_harvest/` |
+| Rain Boosts Growth | `rainBoost` | feature/RainBoost, mixin/rain/* |
+| Quick Leaf Decay | `quickLeafDecay` | feature/QuickLeafDecay, mixin/ServerLevelMixin |
+| Portal Memory | `portalMemory` | feature/PortalMemory, mixin/NetherPortalBlockMixin |
+| Cozy Campfires | `cozyCampfires` | feature/CozyCampfires |
+| Tidy Despawning | `tidyDespawning` | feature/despawn/*, mixin/MobMixin (+ related spawner/enderman mixins) |
+| Merge XP Orbs | `mergeXpOrbs` | feature/XpOrbMerging, mixin/ExperienceOrbMixin |
+| Higher Attribute Limits | `attributeLimits` | feature/HigherAttributeLimits |
+| Hand Restock | `handRestock` | feature/HandRestock, mixin/ServerGamePacketListenerImplMixin, ServerPlayerMixin |
+| Durability in Tooltips | `durabilityTooltips` | client feature/DurabilityTooltips |
+| Swing Through Grass | `swingThroughGrass` | client feature/SwingThroughGrass, client mixin/LocalPlayerMixin, mixin/AttackRangeMixin |
+| Skip Experimental Warning | `skipExperimentalWarning` | client mixin/CreateWorldScreenMixin, WorldOpenFlowsMixin |
+| Hide Own Effect Particles | `hideOwnEffectParticles` | client feature/HideOwnEffectParticles |
+| Inventory Sorting | `inventorySorting` | feature/InventorySorting (server checks + moves), client feature/InventorySortingClient (key, order), SortButtons, client mixin/AbstractContainerScreenMixin |
+
+## Adding a feature
+1. Check vanilla code before hooking it: `scripts/mc-src.sh` unpacks sources to `build/mc-src/{common,client}`;
+   grep there. For library jars use `javap`.
+2. Add the setting to `QcConfig`, guard it in `ConfigManager.sanitize`, add it to `ConfigScreen`, and add lang keys
+   `quietcomforts.feature.<id>(.desc)` / `quietcomforts.option.<id>.<key>(.desc)`.
+3. Logic in `feature/`, hooks in `mixin/`, `init()` called from the entrypoint, mixin registered in its json.
+4. Read settings via `ConfigManager.get()` each time. Prefer MixinExtras injectors; mixin handlers are named
+   `quietcomforts$...`. Per-entity data uses Fabric attachments.
+
+## 26.3 names
+`Identifier`, `ValueInput`/`ValueOutput` (NBT), `GuiGraphicsExtractor`, `ServerTickEvents.END_LEVEL_TICK`,
+`ServerLevelEvents`. Class `Enderman` is in file `EnderMan.java`.
+
+## Build and test
+```bash
+./gradlew build -q --console=plain 2>&1 | grep -E 'error:' -A2
+./gradlew runAudit --console=plain 2>&1 | grep -E 'audit passed|Error|Exception' | head
+```
+`runAudit` applies every mixin and exits; both must pass. To test in game, bump `version` in `gradle.properties`, then:
+```bash
+P="$HOME/Library/Application Support/ModrinthApp/profiles/Custom Mod (1)/mods"; rm "$P"/quietcomforts-*.jar; cp build/libs/quietcomforts-<version>.jar "$P/"
+```

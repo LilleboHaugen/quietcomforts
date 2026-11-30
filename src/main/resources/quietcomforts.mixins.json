@@ -1,0 +1,35 @@
+{
+	"required": true,
+	"package": "com.quietcomforts.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"AttackRangeMixin",
+		"BaseSpawnerMixin",
+		"CropBlockAccessor",
+		"EnderManMixin",
+		"EquipmentDispenseItemBehaviorMixin",
+		"ExperienceOrbAccessor",
+		"ExperienceOrbMixin",
+		"FarmlandBlockMixin",
+		"LivingEntityMixin",
+		"MobMixin",
+		"NetherPortalBlockMixin",
+		"RangedAttributeAccessor",
+		"ServerGamePacketListenerImplMixin",
+		"ServerLevelMixin",
+		"ServerPlayerMixin",
+		"TrialSpawnerMixin",
+		"TrialSpawnerStateDataAccessor",
+		"rain.BambooSaplingBlockMixin",
+		"rain.BambooStalkBlockMixin",
+		"rain.CocoaBlockMixin",
+		"rain.CropBlockMixin",
+		"rain.SaplingBlockMixin",
+		"rain.StemBlockMixin",
+		"rain.SugarCaneBlockMixin",
+		"rain.SweetBerryBushBlockMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

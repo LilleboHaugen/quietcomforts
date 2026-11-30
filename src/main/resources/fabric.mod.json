@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"id": "quietcomforts",
+	"version": "${version}",
+	"name": "Quiet Comforts",
+	"description": "Small quality-of-life toggles. Everything is off until you turn it on.",
+	"authors": [
+		"Quiet Comforts"
+	],
+	"license": "All-Rights-Reserved",
+	"icon": "assets/quietcomforts/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.quietcomforts.QuietComforts"
+		],
+		"client": [
+			"com.quietcomforts.client.QuietComfortsClient"
+		],
+		"modmenu": [
+			"com.quietcomforts.client.config.ModMenuIntegration"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.18.0",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"mixins": [
+		"quietcomforts.mixins.json",
+		{
+			"config": "quietcomforts.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"recommends": {
+		"yet_another_config_lib_v3": "*",
+		"modmenu": "*"
+	}
+}
