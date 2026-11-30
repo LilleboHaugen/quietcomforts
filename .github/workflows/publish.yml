@@ -29,6 +29,9 @@ jobs:
       - name: publish to Modrinth
         if: env.MODRINTH_TOKEN != ''
         run: ./gradlew modrinth --no-configuration-cache
+      - name: update the Modrinth project page from MODRINTH.md
+        if: env.MODRINTH_TOKEN != ''
+        run: ./gradlew modrinthSyncBody --no-configuration-cache
       - name: no token
         if: env.MODRINTH_TOKEN == ''
         run: echo "::warning::MODRINTH_TOKEN secret is not set; nothing was published."

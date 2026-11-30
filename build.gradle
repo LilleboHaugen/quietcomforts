@@ -75,7 +75,8 @@ jar {
 }
 
 // ./gradlew modrinth (with MODRINTH_TOKEN set): uploads this version to https://modrinth.com/mod/quiet-comforts.
-// The changelog is this version's section of CHANGELOG.md; the project page text comes from MODRINTH.md.
+// The changelog is this version's section of CHANGELOG.md. ./gradlew modrinthSyncBody sets the project page from
+// MODRINTH.md (the token needs the "Write projects" scope for that).
 modrinth {
 	token = System.getenv("MODRINTH_TOKEN")
 	projectId = "quiet-comforts"
@@ -97,4 +98,3 @@ modrinth {
 		optional.project "modmenu"
 	}
 }
-tasks.modrinth.dependsOn(tasks.modrinthSyncBody)
