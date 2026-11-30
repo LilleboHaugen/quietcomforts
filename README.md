@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="src/main/resources/assets/quietcomforts/icon.png" width="128" height="128" alt="Quiet Comforts icon: a small house under a night sky">
+</p>
+
 # Quiet Comforts
 
 Small comforts, light gameplay tweaks, and a few fixes and performance features for Minecraft 26.3 (Fabric).
