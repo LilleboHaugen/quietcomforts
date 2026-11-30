@@ -29,6 +29,8 @@ public final class QcConfig {
 	public Toggle skipExperimentalWarning = new Toggle();
 	public Toggle hideOwnEffectParticles = new Toggle();
 	public InventorySorting inventorySorting = new InventorySorting();
+	/** Needs the mod on the server too, with the feature turned on there. */
+	public Toggle trashCan = new Toggle();
 
 	/** A feature with nothing to set but on/off. */
 	public static final class Toggle {

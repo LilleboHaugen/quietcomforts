@@ -1,7 +1,8 @@
 # Quiet Comforts
 
 Fabric mod for Minecraft 26.3 (Java 25, Fabric API 0.166.2+26.3, MixinExtras, YACL + Mod Menu for settings).
-Small QoL features, all off by default. Mod id `quietcomforts`, package `com.quietcomforts`.
+Small comforts, gameplay tweaks, and fixes/performance features, all off by default.
+Mod id `quietcomforts`, package `com.quietcomforts`.
 
 ## Rules
 - Our own mod: don't copy other mods' names, wording, commands, translations or data formats. English only.
@@ -17,28 +18,33 @@ Small QoL features, all off by default. Mod id `quietcomforts`, package `com.qui
 - Text: `src/main/resources/assets/quietcomforts/lang/en_us.json`. `docs/` is history; skip it.
 
 ## Features
-| Feature | Config field | Files |
-|---|---|---|
-| Sturdy Farmland | `sturdyFarmland` | mixin/FarmlandBlockMixin |
-| Easy Harvest | `easyHarvest` | feature/EasyHarvest, tags in `data/quietcomforts/tags/*/easy_harvest/` |
-| Rain Boosts Growth | `rainBoost` | feature/RainBoost, mixin/rain/* |
-| Quick Leaf Decay | `quickLeafDecay` | feature/QuickLeafDecay, mixin/ServerLevelMixin |
-| Portal Memory | `portalMemory` | feature/PortalMemory, mixin/NetherPortalBlockMixin |
-| Cozy Campfires | `cozyCampfires` | feature/CozyCampfires |
-| Tidy Despawning | `tidyDespawning` | feature/despawn/*, mixin/MobMixin (+ related spawner/enderman mixins) |
-| Merge XP Orbs | `mergeXpOrbs` | feature/XpOrbMerging, mixin/ExperienceOrbMixin |
-| Higher Attribute Limits | `attributeLimits` | feature/HigherAttributeLimits |
-| Hand Restock | `handRestock` | feature/HandRestock, mixin/ServerGamePacketListenerImplMixin, ServerPlayerMixin |
-| Durability in Tooltips | `durabilityTooltips` | client feature/DurabilityTooltips |
-| Swing Through Grass | `swingThroughGrass` | client feature/SwingThroughGrass, client mixin/LocalPlayerMixin, mixin/AttackRangeMixin |
-| Skip Experimental Warning | `skipExperimentalWarning` | client mixin/CreateWorldScreenMixin, WorldOpenFlowsMixin |
-| Hide Own Effect Particles | `hideOwnEffectParticles` | client feature/HideOwnEffectParticles |
-| Inventory Sorting | `inventorySorting` | feature/InventorySorting (server checks + moves), client feature/InventorySortingClient (key, order), SortButtons, client mixin/AbstractContainerScreenMixin |
+The settings screen has three tabs: **Comforts** (conveniences that don't change game balance), **Tweaks** (small
+gameplay changes) and **Fixes & Performance** (vanilla annoyances, lag, limits). Put a new feature in the tab that fits.
+
+| Feature | Tab | Config field | Files |
+|---|---|---|---|
+| Sturdy Farmland | Tweaks | `sturdyFarmland` | mixin/FarmlandBlockMixin |
+| Easy Harvest | Comforts | `easyHarvest` | feature/EasyHarvest, tags in `data/quietcomforts/tags/*/easy_harvest/` |
+| Rain Boosts Growth | Tweaks | `rainBoost` | feature/RainBoost, mixin/rain/* |
+| Quick Leaf Decay | Comforts | `quickLeafDecay` | feature/QuickLeafDecay, mixin/ServerLevelMixin |
+| Portal Memory | Fixes | `portalMemory` | feature/PortalMemory, mixin/NetherPortalBlockMixin |
+| Cozy Campfires | Tweaks | `cozyCampfires` | feature/CozyCampfires |
+| Tidy Despawning | Fixes | `tidyDespawning` | feature/despawn/*, mixin/MobMixin (+ related spawner/enderman mixins) |
+| Merge XP Orbs | Fixes | `mergeXpOrbs` | feature/XpOrbMerging, mixin/ExperienceOrbMixin |
+| Higher Attribute Limits | Fixes | `attributeLimits` | feature/HigherAttributeLimits |
+| Hand Restock | Comforts | `handRestock` | feature/HandRestock, mixin/ServerGamePacketListenerImplMixin, ServerPlayerMixin |
+| Durability in Tooltips | Comforts | `durabilityTooltips` | client feature/DurabilityTooltips |
+| Swing Through Grass | Comforts | `swingThroughGrass` | client feature/SwingThroughGrass, client mixin/LocalPlayerMixin, mixin/AttackRangeMixin |
+| Skip Experimental Warning | Fixes | `skipExperimentalWarning` | client mixin/CreateWorldScreenMixin, WorldOpenFlowsMixin |
+| Hide Own Effect Particles | Comforts | `hideOwnEffectParticles` | client feature/HideOwnEffectParticles |
+| Inventory Sorting | Comforts | `inventorySorting` | feature/InventorySorting (server checks + moves), client feature/InventorySortingClient (key, order), ContainerButtons, client mixin/AbstractContainerScreenMixin |
+| Trash Can | Comforts | `trashCan` | feature/TrashCan (server moves, in-memory can), mixin/ServerPlayerMixin (screen close), client feature/TrashCanClient, ContainerButtons, client mixin/AbstractContainerScreenMixin, tag `cannot_trash` |
 
 ## Adding a feature
 1. Check vanilla code before hooking it: `scripts/mc-src.sh` unpacks sources to `build/mc-src/{common,client}`;
    grep there. For library jars use `javap`.
-2. Add the setting to `QcConfig`, guard it in `ConfigManager.sanitize`, add it to `ConfigScreen`, and add lang keys
+2. Add the setting to `QcConfig`, guard it in `ConfigManager.sanitize`, add it to its tab in `ConfigScreen`,
+   update `README.md`, and add lang keys
    `quietcomforts.feature.<id>(.desc)` / `quietcomforts.option.<id>.<key>(.desc)`.
 3. Logic in `feature/`, hooks in `mixin/`, `init()` called from the entrypoint, mixin registered in its json.
 4. Read settings via `ConfigManager.get()` each time. Prefer MixinExtras injectors; mixin handlers are named

@@ -3,7 +3,7 @@
 	"id": "quietcomforts",
 	"version": "${version}",
 	"name": "Quiet Comforts",
-	"description": "Small quality-of-life toggles. Everything is off until you turn it on.",
+	"description": "Small comforts, light gameplay tweaks, and a few fixes and performance features. Everything is off until you turn it on.",
 	"authors": [
 		"Quiet Comforts"
 	],

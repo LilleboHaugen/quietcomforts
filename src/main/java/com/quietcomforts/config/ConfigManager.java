@@ -131,6 +131,7 @@ public final class ConfigManager {
 
 		c.inventorySorting = Objects.requireNonNullElse(c.inventorySorting, d.inventorySorting);
 		c.inventorySorting.method = Objects.requireNonNullElse(c.inventorySorting.method, d.inventorySorting.method);
+		c.trashCan = Objects.requireNonNullElse(c.trashCan, d.trashCan);
 
 		c.attributeLimits = Objects.requireNonNullElse(c.attributeLimits, d.attributeLimits);
 		// Non-finite numbers can't be written to JSON (saving would fail), so they're dropped here.

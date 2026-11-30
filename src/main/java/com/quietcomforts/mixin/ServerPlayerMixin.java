@@ -3,6 +3,7 @@ package com.quietcomforts.mixin;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import com.quietcomforts.feature.HandRestock;
+import com.quietcomforts.feature.TrashCan;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -12,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Hand restock: finishing eating/drinking counts as an action, and held tools breaking. */
+/** Hand restock: finishing eating/drinking counts as an action, and held tools breaking. Trash Can: screens closing. */
 @Mixin(ServerPlayer.class)
 abstract class ServerPlayerMixin {
 	@Inject(method = "completeUsingItem", at = @At("HEAD"))
@@ -33,5 +34,10 @@ abstract class ServerPlayerMixin {
 		} else if (slot == EquipmentSlot.OFFHAND) {
 			HandRestock.onToolBroken(player, brokenItem, InteractionHand.OFF_HAND);
 		}
+	}
+
+	@Inject(method = "doCloseContainer", at = @At("HEAD"))
+	private void quietcomforts$emptyTrashCan(CallbackInfo ci) {
+		TrashCan.onContainerClosed((ServerPlayer) (Object) this);
 	}
 }

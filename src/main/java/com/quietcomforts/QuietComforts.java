@@ -8,6 +8,7 @@ import com.quietcomforts.feature.HigherAttributeLimits;
 import com.quietcomforts.feature.InventorySorting;
 import com.quietcomforts.feature.PortalMemory;
 import com.quietcomforts.feature.QuickLeafDecay;
+import com.quietcomforts.feature.TrashCan;
 import com.quietcomforts.feature.despawn.TidyDespawning;
 import com.quietcomforts.util.PlayerActions;
 import net.fabricmc.api.ModInitializer;
@@ -30,6 +31,7 @@ public final class QuietComforts implements ModInitializer {
 		EasyHarvest.init();
 		CozyCampfires.init();
 		InventorySorting.init();
+		TrashCan.init();
 		if (Boolean.getBoolean("quietcomforts.audit")) {
 			// Dev check (gradlew runAudit): apply every mixin now so a bad target fails loudly, then quit.
 			org.spongepowered.asm.mixin.MixinEnvironment.getCurrentEnvironment().audit();

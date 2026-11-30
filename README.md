@@ -1,25 +1,29 @@
 # Quiet Comforts
 
-Small quality-of-life features for Minecraft 26.3 (Fabric). **Everything is off until you turn it on** in
-Mod Menu → Quiet Comforts (needs YACL). Settings live in one global file, `config/quietcomforts.json`, the same for
-every world.
+Small comforts, light gameplay tweaks, and a few fixes and performance features for Minecraft 26.3 (Fabric).
+**Everything is off until you turn it on** in Mod Menu → Quiet Comforts (needs YACL). Settings live in one global
+file, `config/quietcomforts.json`, the same for every world.
 
-**Gameplay**
-- **Sturdy Farmland**: jumping on farmland doesn't trample it.
+**Comforts**
 - **Easy Harvest**: right-click ripe crops to harvest and replant; better hoes harvest an area.
-- **Rain Boosts Growth**: plants grow faster in the rain.
-- **Quick Leaf Decay**: leaves fall within a second after a tree is cut.
-- **Portal Memory**: a Nether portal takes you back out where you came in.
-- **Cozy Campfires**: a lit campfire nearby gives Regeneration.
-- **Tidy Despawning**: mobs holding picked-up items (and spawner mobs) can despawn, dropping what they picked up.
-- **Merge XP Orbs**: nearby orbs merge and are collected instantly.
-- **Higher Attribute Limits**: lifts vanilla's caps on max health, armor and damage (restart; limits in the config file).
 - **Hand Restock**: using up the last item in your hand pulls the same item in from your inventory.
-
-**Interface**
+- **Inventory Sorting**: a button (or middle-click) sorts a container or your inventory.
+- **Trash Can**: a button by your inventory deletes the held stack, with an undo until you close the screen.
+- **Quick Leaf Decay**: leaves fall within a second after a tree is cut.
 - **Durability in Tooltips**: numbers, a bar or words.
 - **Swing Through Grass**: hit mobs behind tall grass and flowers.
 - **Hide Own Effect Particles**: your own potion/effect swirls aren't shown in first person.
+
+**Tweaks**
+- **Sturdy Farmland**: jumping on farmland doesn't trample it.
+- **Rain Boosts Growth**: plants grow faster in the rain.
+- **Cozy Campfires**: a lit campfire nearby gives Regeneration.
+
+**Fixes & Performance**
+- **Merge XP Orbs**: nearby orbs merge and are collected instantly.
+- **Tidy Despawning**: mobs holding picked-up items (and spawner mobs) can despawn, dropping what they picked up.
+- **Portal Memory**: a Nether portal takes you back out where you came in.
+- **Higher Attribute Limits**: lifts vanilla's caps on max health, armor and damage (restart; limits in the config file).
 - **Skip Experimental Warning**: no warning screen for experimental world settings.
 
 `docs/` holds the research notes and code review from building the mod.
