@@ -65,5 +65,5 @@ Ids that are saved or sent (attachments, packets, tags, config field names) are 
 config field means bumping `QcConfig.CURRENT_VERSION` and migrating in `ConfigManager.sanitize`. Note changes in
 `CHANGELOG.md`. To test in game, bump `version` in `gradle.properties`, then:
 ```bash
-P="$HOME/Library/Application Support/ModrinthApp/profiles/Custom Mod (1)/mods"; rm "$P"/quietcomforts-*.jar; cp build/libs/quietcomforts-<version>.jar "$P/"
+P="$HOME/Library/Application Support/ModrinthApp/profiles/Vanilla Reimagined/mods"; rm "$P"/quietcomforts-*.jar; cp build/libs/quietcomforts-<version>.jar "$P/"
 ```
