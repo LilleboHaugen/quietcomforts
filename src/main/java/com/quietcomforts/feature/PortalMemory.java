@@ -6,21 +6,21 @@ import com.quietcomforts.QuietComforts;
 import com.quietcomforts.config.ConfigManager;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.fabricmc.fabric.api.entity.event.v1.ServerEntityLevelChangeEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerEntityWorldChangeEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.BlockUtil;
+import net.minecraft.BlockUtil;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -48,7 +48,7 @@ public final class PortalMemory {
 	}
 
 	public static final AttachmentType<List<Link>> LINKS = AttachmentRegistry.create(
-		Identifier.fromNamespaceAndPath(QuietComforts.MOD_ID, "portal_memory"),
+		ResourceLocation.fromNamespaceAndPath(QuietComforts.MOD_ID, "portal_memory"),
 		builder -> builder.persistent(Link.CODEC.listOf()).copyOnDeath());
 
 	/** Links found while a teleport is being prepared; saved only once the player really arrives. */
@@ -58,7 +58,7 @@ public final class PortalMemory {
 	}
 
 	public static void init() {
-		ServerEntityLevelChangeEvents.AFTER_PLAYER_CHANGE_LEVEL.register((player, origin, destination) -> {
+		ServerEntityWorldChangeEvents.AFTER_PLAYER_CHANGE_WORLD.register((player, origin, destination) -> {
 			Link link = PENDING.remove(player.getUUID());
 			if (link != null && link.fromDimension() == destination.dimension()) {
 				save(player, link);

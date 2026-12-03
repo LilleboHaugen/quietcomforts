@@ -1,12 +1,13 @@
 {
 	"required": true,
 	"package": "com.quietcomforts.client.mixin",
-	"compatibilityLevel": "JAVA_25",
+	"compatibilityLevel": "JAVA_21",
 	"client": [
 		"AbstractContainerScreenMixin",
 		"CreateWorldScreenMixin",
+		"GameRendererMixin",
+		"ItemModelGeneratorMixin",
 		"LivingEntityEffectParticlesMixin",
-		"LocalPlayerMixin",
 		"MultiPlayerGameModeAccessor",
 		"WorldOpenFlowsMixin"
 	],

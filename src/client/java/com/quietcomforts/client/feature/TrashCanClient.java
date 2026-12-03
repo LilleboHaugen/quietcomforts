@@ -5,7 +5,7 @@ import com.quietcomforts.config.ConfigManager;
 import com.quietcomforts.feature.TrashCan;
 import com.quietcomforts.feature.TrashCan.Contents;
 import com.quietcomforts.feature.TrashCan.TrashRequest;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.KeyMapping;
@@ -17,7 +17,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Trash Can, client half: the button's clicks, the optional trash key, and what the server says is in the can. Nothing
@@ -26,7 +26,7 @@ import org.jspecify.annotations.Nullable;
 public final class TrashCanClient {
 	/** Unbound by default, so nothing gets deleted by a stray key press until the player chooses a key. */
 	public static final KeyMapping TRASH_KEY = new KeyMapping("key.quietcomforts.trash_item",
-		InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), KeyMapping.Category.INVENTORY);
+		InputConstants.Type.KEYSYM, InputConstants.UNKNOWN.getValue(), KeyMapping.CATEGORY_INVENTORY);
 
 	private static @Nullable Contents contents;
 
@@ -34,7 +34,7 @@ public final class TrashCanClient {
 	}
 
 	public static void init() {
-		KeyMappingHelper.registerKeyMapping(TRASH_KEY);
+		KeyBindingHelper.registerKeyBinding(TRASH_KEY);
 		ClientPlayNetworking.registerGlobalReceiver(Contents.TYPE, (payload, context) ->
 			contents = payload.stack().isEmpty() ? null : payload);
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> contents = null);

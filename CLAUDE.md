@@ -1,6 +1,8 @@
 # Quiet Comforts
 
-Fabric mod for Minecraft 26.3 (Java 25, Fabric API 0.166.2+26.3, MixinExtras, YACL + Mod Menu for settings).
+Fabric mod for Minecraft 1.21.1 (Java 21, Fabric API 0.116.18+1.21.1, Mojang mappings, MixinExtras, YACL + Mod Menu
+for settings).
+This is the `mc/1.21.1` branch, a backport of `main` (26.3). Port fixes between the branches by hand or cherry-pick.
 Small comforts, gameplay tweaks, and fixes/performance features, all off by default.
 Mod id `quietcomforts`, package `com.quietcomforts`.
 
@@ -23,19 +25,20 @@ gameplay changes) and **Fixes & Performance** (vanilla annoyances, lag, limits).
 
 | Feature | Tab | Config field | Files |
 |---|---|---|---|
-| Sturdy Farmland | Tweaks | `sturdyFarmland` | mixin/FarmlandBlockMixin |
+| Sturdy Farmland | Tweaks | `sturdyFarmland` | mixin/FarmlandBlockMixin (targets `FarmBlock`) |
 | Easy Harvest | Comforts | `easyHarvest` | feature/EasyHarvest, tags in `data/quietcomforts/tags/*/easy_harvest/` |
 | Rain Boosts Growth | Tweaks | `rainBoost` | feature/RainBoost, mixin/rain/* |
 | Quick Leaf Decay | Comforts | `quickLeafDecay` | feature/QuickLeafDecay, mixin/ServerLevelMixin |
 | Portal Memory | Fixes | `portalMemory` | feature/PortalMemory, mixin/NetherPortalBlockMixin |
 | Cozy Campfires | Tweaks | `cozyCampfires` | feature/CozyCampfires |
-| Tidy Despawning | Fixes | `tidyDespawning` | feature/despawn/*, mixin/MobMixin (+ related spawner/enderman mixins) |
+| Tidy Despawning | Fixes | `tidyDespawning` | feature/despawn/*, mixin/MobMixin (+ spawner, enderman, ArmorItemMixin) |
 | Merge XP Orbs | Fixes | `mergeXpOrbs` | feature/XpOrbMerging, mixin/ExperienceOrbMixin |
 | Higher Attribute Limits | Fixes | `attributeLimits` | feature/HigherAttributeLimits |
 | Hand Restock | Comforts | `handRestock` | feature/HandRestock, mixin/ServerGamePacketListenerImplMixin, ServerPlayerMixin |
 | Durability in Tooltips | Comforts | `durabilityTooltips` | client feature/DurabilityTooltips |
-| Swing Through Grass | Comforts | `swingThroughGrass` | client feature/SwingThroughGrass, client mixin/LocalPlayerMixin, mixin/AttackRangeMixin |
+| Swing Through Grass | Comforts | `swingThroughGrass` | client feature/SwingThroughGrass, client mixin/GameRendererMixin |
 | Skip Experimental Warning | Fixes | `skipExperimentalWarning` | client mixin/CreateWorldScreenMixin, WorldOpenFlowsMixin |
+| Seamless Item Models (1.21.1 only) | Fixes | `seamlessItemModels` | client feature/SeamlessItemModels, client mixin/ItemModelGeneratorMixin |
 | Hide Own Effect Particles | Comforts | `hideOwnEffectParticles` | client feature/HideOwnEffectParticles |
 | Inventory Sorting | Comforts | `inventorySorting` | feature/InventorySorting (server checks + moves), client feature/InventorySortingClient (key, order), ContainerButtons, client mixin/AbstractContainerScreenMixin |
 | Trash Can | Comforts | `trashCan` | feature/TrashCan (server moves, in-memory can), mixin/ServerPlayerMixin (screen close), client feature/TrashCanClient, ContainerButtons, client mixin/AbstractContainerScreenMixin, tag `cannot_trash` |
@@ -50,9 +53,11 @@ gameplay changes) and **Fixes & Performance** (vanilla annoyances, lag, limits).
 4. Read settings via `ConfigManager.get()` each time. Prefer MixinExtras injectors; mixin handlers are named
    `quietcomforts$...`. Per-entity data uses Fabric attachments.
 
-## 26.3 names
-`Identifier`, `ValueInput`/`ValueOutput` (NBT), `GuiGraphicsExtractor`, `ServerTickEvents.END_LEVEL_TICK`,
-`ServerLevelEvents`. Class `Enderman` is in file `EnderMan.java`.
+## 1.21.1 names (vs. 26.3 on main)
+`ResourceLocation` (not `Identifier`), `CompoundTag` NBT, `GuiGraphics` + `render`/`renderWidget`,
+`ServerTickEvents.END_WORLD_TICK`, `ServerWorldEvents`, `ServerEntityWorldChangeEvents`, `KeyBindingHelper`,
+`PayloadTypeRegistry.playC2S()`, `MobSpawnType`, `DimensionTransition`, `EnderMan`, `FarmBlock`, `Inventory.selected`.
+Vanilla attribute ids carry a prefix (`minecraft:generic.max_health`).
 
 ## Build and test
 ```bash
@@ -63,7 +68,6 @@ gameplay changes) and **Fixes & Performance** (vanilla annoyances, lag, limits).
 `runAudit` (client) and `runAuditServer` (dedicated server) apply every mixin and exit; all three must pass.
 Ids that are saved or sent (attachments, packets, tags, config field names) are frozen since 1.0.0; renaming a
 config field means bumping `QcConfig.CURRENT_VERSION` and migrating in `ConfigManager.sanitize`. Note changes in
-`CHANGELOG.md`. To test in game, bump `version` in `gradle.properties`, then:
-```bash
-P="$HOME/Library/Application Support/ModrinthApp/profiles/Custom Mod (1)/mods"; rm "$P"/quietcomforts-*.jar; cp build/libs/quietcomforts-<version>.jar "$P/"
-```
+`CHANGELOG.md`. To test in game, run `./gradlew runClient`, or bump `version` in `gradle.properties` (keep the
+`+1.21.1` suffix) and copy `build/libs/quietcomforts-<version>.jar` into a 1.21.1 Fabric profile's `mods` folder.
+The jars for 26.3 profiles come from `main`.

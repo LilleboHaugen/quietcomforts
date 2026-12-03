@@ -11,7 +11,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 
 import java.util.List;
 
@@ -36,8 +35,8 @@ public final class DurabilityTooltips {
 		if (flag.isAdvanced() && stack.isDamaged()) {
 			return; // vanilla's advanced tooltip (F3+H) already shows durability
 		}
-		if (!stack.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT).shows(DataComponents.DAMAGE)) {
-			return; // the item (or a data pack) hides its durability on purpose
+		if (stack.has(DataComponents.HIDE_TOOLTIP)) {
+			return; // the item (or a data pack) hides its tooltip on purpose
 		}
 		if (!config.showWhenUndamaged && !stack.isDamaged()) {
 			return;

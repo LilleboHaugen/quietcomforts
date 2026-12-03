@@ -7,7 +7,7 @@ import com.quietcomforts.mixin.RangedAttributeAccessor;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.registry.RegistryEntryAddedCallback;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 
@@ -33,42 +33,56 @@ public final class HigherAttributeLimits {
 		if (!config.enabled) {
 			return;
 		}
-		Map<Identifier, QcConfig.AttributeLimits.Limit> ranges = new HashMap<>();
+		Map<ResourceLocation, QcConfig.AttributeLimits.Limit> ranges = new HashMap<>();
 		for (QcConfig.AttributeLimits.Limit range : config.limits) {
-			Identifier id = Identifier.tryParse(range.attribute.trim());
+			ResourceLocation id = ResourceLocation.tryParse(range.attribute.trim());
 			if (id == null) {
 				QuietComforts.LOGGER.warn("Attribute limits: '{}' is not a valid attribute id", range.attribute);
 			} else if (ranges.put(id, range) != null) {
 				QuietComforts.LOGGER.warn("Attribute limits: {} is listed more than once; using the last entry", id);
 			}
 		}
-		Set<Identifier> applied = new HashSet<>();
+		Set<ResourceLocation> applied = new HashSet<>();
 		// Attributes already registered (vanilla, earlier mods) plus any registered later by other mods.
 		RegistryEntryAddedCallback.allEntries(BuiltInRegistries.ATTRIBUTE, holder -> {
-			Identifier id = holder.key().identifier();
-			if (apply(id, holder.value(), ranges.get(id))) {
-				applied.add(id);
+			ResourceLocation id = holder.key().location();
+			ResourceLocation listedAs = listedId(id, ranges);
+			if (apply(id, holder.value(), ranges.get(listedAs))) {
+				applied.add(listedAs);
 			}
 		});
 		// By the time a world starts, every mod has registered its attributes: report what never matched, and list
 		// every changeable attribute for anyone looking for an id to add.
 		ServerLifecycleEvents.SERVER_STARTING.register(server -> {
-			for (Identifier id : ranges.keySet()) {
-				if (!applied.contains(id) && !BuiltInRegistries.ATTRIBUTE.containsKey(id)) {
+			for (ResourceLocation id : ranges.keySet()) {
+				if (!applied.contains(id)) {
 					QuietComforts.LOGGER.warn("Attribute limits: no attribute called {} exists (typo, or its mod isn't installed)", id);
 				}
 			}
 			if (QuietComforts.LOGGER.isDebugEnabled()) {
 				BuiltInRegistries.ATTRIBUTE.entrySet().forEach(entry -> {
 					if (entry.getValue() instanceof RangedAttribute ranged) {
-						QuietComforts.LOGGER.debug("Attribute limits: {} ranges {} to {}", entry.getKey().identifier(), ranged.getMinValue(), ranged.getMaxValue());
+						QuietComforts.LOGGER.debug("Attribute limits: {} ranges {} to {}", entry.getKey().location(), ranged.getMinValue(), ranged.getMaxValue());
 					}
 				});
 			}
 		});
 	}
 
-	private static boolean apply(Identifier id, Attribute attribute, QcConfig.AttributeLimits.Limit range) {
+	/**
+	 * The id an attribute is listed under. In 1.21.1 vanilla's attributes still carry a prefix
+	 * ({@code minecraft:generic.max_health}); the newer plain ids ({@code minecraft:max_health}) work too, so one
+	 * list fits every version.
+	 */
+	private static ResourceLocation listedId(ResourceLocation id, Map<ResourceLocation, QcConfig.AttributeLimits.Limit> ranges) {
+		int dot = id.getPath().indexOf('.');
+		if (ranges.containsKey(id) || !id.getNamespace().equals(ResourceLocation.DEFAULT_NAMESPACE) || dot < 0) {
+			return id;
+		}
+		return id.withPath(id.getPath().substring(dot + 1));
+	}
+
+	private static boolean apply(ResourceLocation id, Attribute attribute, QcConfig.AttributeLimits.Limit range) {
 		if (range == null) {
 			return false;
 		}

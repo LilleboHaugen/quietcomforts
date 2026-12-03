@@ -8,10 +8,10 @@ import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
@@ -19,11 +19,12 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.BlockTransformers;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -104,8 +105,14 @@ public final class EasyHarvest {
 
 	/** Adventure-mode players (and anyone else who can't break the block) can't harvest it. */
 	private static boolean isRestricted(Player player, Level level, BlockPos pos) {
-		GameType gameType = player.gameMode();
-		return gameType != null && player.blockActionRestricted(level, pos, gameType);
+		GameType gameType;
+		if (player instanceof ServerPlayer serverPlayer) {
+			gameType = serverPlayer.gameMode.getGameModeForPlayer();
+		} else {
+			// The client's guess; the server checks again with the real game mode.
+			gameType = player.isCreative() ? GameType.CREATIVE : player.getAbilities().mayBuild ? GameType.SURVIVAL : GameType.ADVENTURE;
+		}
+		return player.blockActionRestricted(level, pos, gameType);
 	}
 
 	/** Low tier: plus shape. Mid tier: 3×3. High tier: diamond shape two blocks out. */
@@ -154,8 +161,8 @@ public final class EasyHarvest {
 		}
 		ItemStack tool = player.getItemInHand(hand);
 		// Creative drops nothing, as when breaking a block there, but the crop is still replanted.
-		boolean seedKept = player.preventsBlockDrops() || dropLoot(level, player, pos, state, tool, true);
-		level.levelEvent(null, LevelEvent.PARTICLES_AND_SOUND_DESTROY_BLOCK, pos, Block.getId(state));
+		boolean seedKept = player.isCreative() || dropLoot(level, player, pos, state, tool, true);
+		level.levelEvent(null, LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(state));
 		level.gameEvent(player, GameEvent.BLOCK_DESTROY, pos);
 		if (seedKept) {
 			BlockState replanted = replantState(state);
@@ -191,7 +198,7 @@ public final class EasyHarvest {
 				return InteractionResult.FAIL;
 			}
 			ItemStack tool = player.getItemInHand(hand);
-			if (!player.preventsBlockDrops()) {
+			if (!player.isCreative()) {
 				dropLoot(serverLevel, player, cut, cutState, tool, false);
 			}
 			serverLevel.destroyBlock(cut, false, player);
@@ -205,13 +212,13 @@ public final class EasyHarvest {
 	 * the event fires, as when vanilla breaks a block there.
 	 */
 	private static void finish(ServerLevel level, Player player, InteractionHand hand, BlockPos pos, BlockState state, ItemStack tool) {
-		if (!player.preventsBlockDrops()) {
+		if (!player.isCreative()) {
 			player.awardStat(Stats.BLOCK_MINED.get(state.getBlock()));
 			if (!tool.isEmpty()) {
 				player.awardStat(Stats.ITEM_USED.get(tool.getItem()));
 			}
 			if (isHoe(tool)) {
-				tool.hurtAndBreak(1, player, hand);
+				tool.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
 			}
 			player.causeFoodExhaustion(EXHAUSTION);
 		}
@@ -234,7 +241,7 @@ public final class EasyHarvest {
 	 * Returns whether a seed was kept.
 	 */
 	private static boolean dropLoot(ServerLevel level, Player player, BlockPos pos, BlockState state, ItemStack tool, boolean keepSeed) {
-		Item seed = state.getCloneItemStack(level, pos, true).getItem();
+		Item seed = state.getBlock().getCloneItemStack(level, pos, state).getItem();
 		boolean seedKept = !keepSeed;
 		List<ItemStack> drops = Block.getDrops(state, level, pos, null, player, tool);
 		for (ItemStack drop : drops) {
@@ -290,15 +297,14 @@ public final class EasyHarvest {
 		if (stack.is(ItemTags.HOES) || stack.is(LOW_TIER_HOES) || stack.is(MID_TIER_HOES) || stack.is(HIGH_TIER_HOES)) {
 			return true;
 		}
-		var transformer = stack.get(DataComponents.BLOCK_TRANSFORMER);
-		return transformer != null && transformer.is(BlockTransformers.HOE);
+		return stack.getItem() instanceof HoeItem;
 	}
 
 	private static TagKey<Block> blockTag(String name) {
-		return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(QuietComforts.MOD_ID, "easy_harvest/" + name));
+		return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(QuietComforts.MOD_ID, "easy_harvest/" + name));
 	}
 
 	private static TagKey<Item> itemTag(String name) {
-		return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(QuietComforts.MOD_ID, "easy_harvest/" + name));
+		return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(QuietComforts.MOD_ID, "easy_harvest/" + name));
 	}
 }

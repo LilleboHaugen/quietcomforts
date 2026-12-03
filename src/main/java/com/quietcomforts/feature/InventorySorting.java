@@ -8,7 +8,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
@@ -51,7 +51,7 @@ public final class InventorySorting {
 	}
 
 	public static void init() {
-		PayloadTypeRegistry.serverboundPlay().register(SortRequest.TYPE, SortRequest.CODEC);
+		PayloadTypeRegistry.playC2S().register(SortRequest.TYPE, SortRequest.CODEC);
 		ServerPlayNetworking.registerGlobalReceiver(SortRequest.TYPE, (request, context) -> sort(context.player(), request));
 	}
 
@@ -72,7 +72,7 @@ public final class InventorySorting {
 			}
 			if (playerInventory) {
 				int index = slot.getContainerSlot();
-				if (index >= Inventory.INVENTORY_SIZE || index < Inventory.SELECTION_SIZE && !includeHotbar) {
+				if (index >= Inventory.INVENTORY_SIZE || index < Inventory.getSelectionSize() && !includeHotbar) {
 					continue;
 				}
 			}
@@ -176,7 +176,7 @@ public final class InventorySorting {
 
 	/** Menu slot indices of one section, in the order their items should end up. */
 	public record SortRequest(int containerId, List<Integer> slots) implements CustomPacketPayload {
-		public static final Type<SortRequest> TYPE = new Type<>(Identifier.fromNamespaceAndPath(QuietComforts.MOD_ID, "sort_inventory"));
+		public static final Type<SortRequest> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(QuietComforts.MOD_ID, "sort_inventory"));
 		public static final StreamCodec<ByteBuf, SortRequest> CODEC = StreamCodec.composite(
 			ByteBufCodecs.VAR_INT, SortRequest::containerId,
 			ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list(MAX_SLOTS)), SortRequest::slots,

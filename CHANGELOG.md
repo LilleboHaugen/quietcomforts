@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.0.0+1.21.1 (Minecraft 1.21.1)
+
+A backport of 1.0.0 to Minecraft 1.21.1, with every feature and setting of the 26.3 version, plus one new toggle.
+
+**New**
+- Seamless Item Models (Fixes & Performance): closes the thin see-through lines along the edges of held and dropped
+  items. Changing it reloads resources.
+
+**Differences from the 26.3 version**
+- Swing Through Grass has no spear handling (1.21.1 has no spears).
+- Merge XP Orbs: in 1.21.1 a merged orb keeps the size it showed when it came into view; the XP it holds is right.
+- Higher Attribute Limits accepts both the 1.21.1 ids (`minecraft:generic.max_health`) and the newer ones
+  (`minecraft:max_health`), so the same config file works on both versions.
+- The Easy Harvest low-tier hoe tag has no copper hoe (1.21.1 has none).
+- Requires Java 21, Fabric API 0.116.0 or newer, and for the settings screen YACL 3.8 and Mod Menu 11.
+
 ## 1.0.0 (Minecraft 26.3)
 
 First stable release. Every feature is off until you turn it on in Mod Menu → Quiet Comforts.

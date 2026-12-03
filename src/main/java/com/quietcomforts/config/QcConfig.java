@@ -31,6 +31,8 @@ public final class QcConfig {
 	public Toggle swingThroughGrass = new Toggle();
 	public Toggle skipExperimentalWarning = new Toggle();
 	public Toggle hideOwnEffectParticles = new Toggle();
+	/** Client only. Changing it reloads resources, since item models are built when they load. */
+	public Toggle seamlessItemModels = new Toggle();
 	public InventorySorting inventorySorting = new InventorySorting();
 	/** Needs the mod on the server too, with the feature turned on there. */
 	public Toggle trashCan = new Toggle();

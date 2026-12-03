@@ -2,17 +2,17 @@ package com.quietcomforts.feature.despawn;
 
 import com.quietcomforts.QuietComforts;
 import com.quietcomforts.config.ConfigManager;
-import com.quietcomforts.mixin.TrialSpawnerStateDataAccessor;
+import com.quietcomforts.mixin.TrialSpawnerDataAccessor;
 import com.quietcomforts.util.PlayerActions;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.monster.Enderman;
+import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -32,7 +32,7 @@ import java.util.UUID;
  */
 public final class TidyDespawning {
 	public static final AttachmentType<DespawnState> STATE = AttachmentRegistry.create(
-		Identifier.fromNamespaceAndPath(QuietComforts.MOD_ID, "tidy_despawning"),
+		ResourceLocation.fromNamespaceAndPath(QuietComforts.MOD_ID, "tidy_despawning"),
 		builder -> builder.persistent(DespawnState.CODEC).copyOnDeath());
 
 	/** How long a "keep" decision is reused. Far-away despawn attempts happen every tick, so this saves real work. */
@@ -151,19 +151,19 @@ public final class TidyDespawning {
 
 	private static boolean counts(BlockEntity blockEntity, UUID mob) {
 		return blockEntity instanceof TrialSpawnerBlockEntity spawner
-			&& ((TrialSpawnerStateDataAccessor) spawner.getTrialSpawner().getStateData()).quietcomforts$currentMobs().contains(mob);
+			&& ((TrialSpawnerDataAccessor) spawner.getTrialSpawner().getData()).quietcomforts$currentMobs().contains(mob);
 	}
 
 	private static void dropPickedItems(ServerLevel level, Mob mob) {
 		DespawnState state = state(mob);
 		int picked = state.pickedSlots();
-		for (EquipmentSlot slot : EquipmentSlot.VALUES) {
+		for (EquipmentSlot slot : EquipmentSlot.values()) {
 			if ((picked & bit(slot)) == 0) {
 				continue;
 			}
 			ItemStack stack = mob.getItemBySlot(slot);
 			if (!stack.isEmpty() && !EnchantmentHelper.has(stack, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP)) {
-				mob.spawnAtLocation(level, stack);
+				mob.spawnAtLocation(stack);
 			}
 			mob.setItemSlot(slot, ItemStack.EMPTY);
 		}
@@ -171,12 +171,12 @@ public final class TidyDespawning {
 	}
 
 	private static void dropCarriedBlock(ServerLevel level, Mob mob) {
-		if (mob instanceof Enderman enderman) {
+		if (mob instanceof EnderMan enderman) {
 			BlockState carried = enderman.getCarriedBlock();
 			if (carried != null) {
 				ItemStack block = new ItemStack(carried.getBlock().asItem());
 				if (!block.isEmpty()) {
-					mob.spawnAtLocation(level, block);
+					mob.spawnAtLocation(block);
 				}
 				enderman.setCarriedBlock(null);
 			}

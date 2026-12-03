@@ -4,7 +4,8 @@
 
 # Quiet Comforts
 
-Small comforts, light gameplay tweaks, and a few fixes and performance features for Minecraft 26.3 (Fabric).
+Small comforts, light gameplay tweaks, and a few fixes and performance features for Minecraft 1.21.1 (Fabric).
+This is the 1.21.1 backport (branch `mc/1.21.1`); the main version is on `main`.
 **Everything is off until you turn it on** in Mod Menu → Quiet Comforts (needs YACL). Settings live in one global
 file, `config/quietcomforts.json`, the same for every world.
 
@@ -29,16 +30,17 @@ file, `config/quietcomforts.json`, the same for every world.
 - **Portal Memory**: a Nether portal takes you back out where you came in.
 - **Higher Attribute Limits**: lifts vanilla's caps on max health, armor and damage (restart; limits in the config file).
 - **Skip Experimental Warning**: no warning screen for experimental world settings.
+- **Seamless Item Models**: no see-through lines along the edges of held and dropped items (1.21.1 only).
 
 `docs/` holds the research notes and code review from building the mod.
 
 ## Building
 
-Needs JDK 25.
+Needs JDK 21 or newer.
 
 ```bash
 ./gradlew build          # jar in build/libs
-./gradlew runAudit       # applies every mixin to 26.3 and exits; fails if a hook no longer fits
+./gradlew runAudit       # applies every mixin to 1.21.1 and exits; fails if a hook no longer fits
 ./gradlew runAuditServer # the same on a dedicated server
 ```
 

@@ -50,6 +50,8 @@
 	"quietcomforts.feature.swing_through_grass": "Swing Through Grass",
 	"quietcomforts.feature.swing_through_grass.desc": "Hit mobs behind tall grass, flowers and other blocks you can walk through, without breaking them first. Mobs already playing their death animation are skipped.",
 	"quietcomforts.feature.skip_experimental_warning": "Skip Experimental Warning",
+	"quietcomforts.feature.seamless_item_models": "Seamless Item Models",
+	"quietcomforts.feature.seamless_item_models.desc": "Closes the thin see-through lines along the edges of held and dropped items. Resources reload when you change it.",
 	"quietcomforts.feature.skip_experimental_warning.desc": "No more \"experimental settings\" warnings when creating or opening a world. This also skips the backup offer for such worlds.",
 	"quietcomforts.feature.durability_tooltips": "Durability in Tooltips",
 	"quietcomforts.feature.durability_tooltips.desc": "Shows how much durability an item has left when you hover over it.",

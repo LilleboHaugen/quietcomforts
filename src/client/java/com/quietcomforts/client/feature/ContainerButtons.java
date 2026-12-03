@@ -3,21 +3,19 @@ package com.quietcomforts.client.feature;
 import com.quietcomforts.config.ConfigManager;
 import com.quietcomforts.config.QcConfig;
 import com.quietcomforts.feature.InventorySorting;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,8 +32,8 @@ public final class ContainerButtons {
 	private static final int SIZE = 12;
 	/** A sliver of panel between neighbouring buttons, so they read as separate buttons rather than one dark seam. */
 	private static final int GAP = 1;
-	private static final Identifier SORT_ICON = sprite("sort");
-	private static final Identifier TRASH_ICON = sprite("trash");
+	private static final ResourceLocation SORT_ICON = sprite("sort");
+	private static final ResourceLocation TRASH_ICON = sprite("trash");
 
 	private final AbstractContainerMenu menu;
 	private final List<Row> rows = new ArrayList<>();
@@ -206,7 +204,7 @@ public final class ContainerButtons {
 			+ ConfigManager.get().inventorySorting.method.name().toLowerCase(Locale.ROOT));
 	}
 
-	private static Identifier methodIcon(QcConfig.InventorySorting.Method method) {
+	private static ResourceLocation methodIcon(QcConfig.InventorySorting.Method method) {
 		return sprite(switch (method) {
 			case CREATIVE_TAB -> "method_creative_tab";
 			case NAME -> "method_name";
@@ -215,8 +213,8 @@ public final class ContainerButtons {
 		});
 	}
 
-	private static Identifier sprite(String name) {
-		return Identifier.fromNamespaceAndPath("quietcomforts", "container_button/" + name);
+	private static ResourceLocation sprite(String name) {
+		return ResourceLocation.fromNamespaceAndPath("quietcomforts", "container_button/" + name);
 	}
 
 	/**
@@ -224,30 +222,30 @@ public final class ContainerButtons {
 	 * or an item in place of the icon while {@link #item} gives one.
 	 */
 	private static final class Button extends AbstractButton {
-		private static final Identifier FRAME = sprite("button");
-		private static final Identifier FRAME_HIGHLIGHTED = sprite("button_highlighted");
+		private static final ResourceLocation FRAME = sprite("button");
+		private static final ResourceLocation FRAME_HIGHLIGHTED = sprite("button_highlighted");
 		private static final int ICON_SIZE = 6;
 
-		private final Supplier<Identifier> icon;
+		private final Supplier<ResourceLocation> icon;
 		private Supplier<ItemStack> item = () -> ItemStack.EMPTY;
 		private Runnable action;
 		/** A tooltip that changes with what the button shows; rebuilt only when its text does. */
 		private @Nullable Supplier<Component> tooltip;
 		private @Nullable Component tooltipText;
 
-		Button(Component message, Supplier<Identifier> icon, Runnable action) {
+		Button(Component message, Supplier<ResourceLocation> icon, Runnable action) {
 			super(0, 0, SIZE, SIZE, message);
 			this.icon = icon;
 			this.action = action;
 		}
 
 		@Override
-		public void onPress(InputWithModifiers input) {
+		public void onPress() {
 			action.run();
 		}
 
 		@Override
-		protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+		protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float a) {
 			if (tooltip != null) {
 				Component text = tooltip.get();
 				if (!text.equals(tooltipText)) {
@@ -257,17 +255,17 @@ public final class ContainerButtons {
 			}
 			int x0 = getX();
 			int y0 = getY();
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, isHoveredOrFocused() ? FRAME_HIGHLIGHTED : FRAME, x0, y0, width, height);
+			graphics.blitSprite(isHoveredOrFocused() ? FRAME_HIGHLIGHTED : FRAME, x0, y0, width, height);
 			ItemStack stack = item.get();
 			if (stack.isEmpty()) {
 				int inset = (SIZE - ICON_SIZE) / 2;
-				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, icon.get(), x0 + inset, y0 + inset, ICON_SIZE, ICON_SIZE);
+				graphics.blitSprite(icon.get(), x0 + inset, y0 + inset, ICON_SIZE, ICON_SIZE);
 			} else {
-				graphics.pose().pushMatrix();
-				graphics.pose().translate(x0 + 2, y0 + 2);
-				graphics.pose().scale(8 / 16F);
-				graphics.fakeItem(stack, 0, 0);
-				graphics.pose().popMatrix();
+				graphics.pose().pushPose();
+				graphics.pose().translate(x0 + 2, y0 + 2, 0);
+				graphics.pose().scale(8 / 16F, 8 / 16F, 1);
+				graphics.renderFakeItem(stack, 0, 0);
+				graphics.pose().popPose();
 			}
 		}
 

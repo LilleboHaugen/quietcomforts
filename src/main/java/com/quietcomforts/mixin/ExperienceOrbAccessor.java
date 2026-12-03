@@ -20,7 +20,7 @@ public interface ExperienceOrbAccessor {
 	@Accessor("age")
 	void quietcomforts$setAge(int age);
 
-	@Invoker("setValue")
+	@Accessor("value")
 	void quietcomforts$setValue(int value);
 
 	@Invoker("repairPlayerItems")

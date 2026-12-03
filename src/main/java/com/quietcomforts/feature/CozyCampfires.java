@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -43,7 +43,7 @@ public final class CozyCampfires {
 	}
 
 	public static void init() {
-		ServerTickEvents.END_LEVEL_TICK.register(CozyCampfires::tick);
+		ServerTickEvents.END_WORLD_TICK.register(CozyCampfires::tick);
 	}
 
 	private static void tick(ServerLevel level) {

@@ -9,7 +9,7 @@ import it.unimi.dsi.fastutil.Hash;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenCustomHashMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -25,7 +25,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import java.text.Collator;
 import java.util.ArrayList;
@@ -44,7 +44,7 @@ import java.util.Set;
 public final class InventorySortingClient {
 	/** Middle mouse by default, like vanilla's pick block; in creative, copying a hovered stack still wins. */
 	public static final KeyMapping SORT_KEY = new KeyMapping("key.quietcomforts.sort_inventory",
-		InputConstants.Type.MOUSE, InputConstants.MOUSE_BUTTON_MIDDLE, KeyMapping.Category.INVENTORY);
+		InputConstants.Type.MOUSE, InputConstants.MOUSE_BUTTON_MIDDLE, KeyMapping.CATEGORY_INVENTORY);
 
 	private static final Comparator<ItemStack> BY_ID =
 		Comparator.comparing(stack -> BuiltInRegistries.ITEM.getKey(stack.getItem()).toString());
@@ -58,7 +58,7 @@ public final class InventorySortingClient {
 	}
 
 	public static void init() {
-		KeyMappingHelper.registerKeyMapping(SORT_KEY);
+		KeyBindingHelper.registerKeyBinding(SORT_KEY);
 	}
 
 	/** Whether this screen gets sort buttons and the sort key. Needs the mod on the server. */

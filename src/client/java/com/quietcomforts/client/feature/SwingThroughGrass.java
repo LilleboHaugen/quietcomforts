@@ -6,7 +6,6 @@ import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
@@ -21,8 +20,7 @@ import java.util.function.Predicate;
  * Swing Through Grass: if vanilla's crosshair pick didn't find an entity, look again with a ray that only stops at
  * blocks you'd bump into (grass, flowers, torches and the like are skipped). If an entity is found within reach,
  * target it; otherwise keep vanilla's result (the grass, or nothing), so you still break the grass when nothing is
- * behind it. Mobs already playing their death animation are never targeted, so they don't soak up hits. Items with
- * their own attack range (spears) get the same treatment in {@code AttackRangeMixin}.
+ * behind it. Mobs already playing their death animation are never targeted, so they don't soak up hits.
  */
 public final class SwingThroughGrass {
 	private SwingThroughGrass() {
@@ -61,7 +59,7 @@ public final class SwingThroughGrass {
 		double limit = Math.sqrt(limitSq);
 		Vec3 end = from.add(direction.scale(limit));
 		AABB searchBox = camera.getBoundingBox().expandTowards(direction.scale(limit)).inflate(1.0);
-		EntityHitResult entityHit = ProjectileUtil.getEntityHitResult(camera, from, end, searchBox, filter(EntitySelector.CAN_BE_PICKED), limitSq);
+		EntityHitResult entityHit = ProjectileUtil.getEntityHitResult(camera, from, end, searchBox, filter(entity -> !entity.isSpectator() && entity.isPickable()), limitSq);
 		if (entityHit != null && entityHit.getLocation().closerThan(from, entityRange)) {
 			return entityHit;
 		}

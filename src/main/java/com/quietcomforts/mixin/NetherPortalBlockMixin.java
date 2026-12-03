@@ -5,12 +5,12 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.quietcomforts.feature.PortalMemory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.BlockUtil;
+import net.minecraft.BlockUtil;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.NetherPortalBlock;
 import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.level.portal.PortalForcer;
-import net.minecraft.world.level.portal.TeleportTransition;
+import net.minecraft.world.level.portal.DimensionTransition;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -31,7 +31,7 @@ abstract class NetherPortalBlockMixin {
 
 	@Inject(method = "getDimensionTransitionFromExit", at = @At("HEAD"))
 	private static void quietcomforts$rememberPortal(Entity entity, BlockPos portalEntryPos, BlockUtil.FoundRectangle exitPortal, ServerLevel newLevel,
-		TeleportTransition.PostTeleportTransition post, CallbackInfoReturnable<TeleportTransition> cir) {
+		DimensionTransition.PostDimensionTransition post, CallbackInfoReturnable<DimensionTransition> cir) {
 		PortalMemory.prepare(entity, portalEntryPos, exitPortal.minCorner, newLevel);
 	}
 }

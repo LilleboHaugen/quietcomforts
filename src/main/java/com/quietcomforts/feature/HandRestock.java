@@ -4,14 +4,13 @@ import com.quietcomforts.config.ConfigManager;
 import com.quietcomforts.config.QcConfig;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.UseRemainder;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Hand Restock: we look at the player's hands right before and right after the server handles one of their actions
@@ -46,7 +45,7 @@ public final class HandRestock {
 		Snapshot snapshot = new Snapshot(player,
 			main.getCount() == 1 ? main.copy() : ItemStack.EMPTY, // only a last item can be "used up"
 			off.getCount() == 1 ? off.copy() : ItemStack.EMPTY,
-			player.getInventory().getSelectedSlot(),
+			player.getInventory().selected,
 			playerInAction);
 		playerInAction = player;
 		return snapshot;
@@ -61,7 +60,7 @@ public final class HandRestock {
 		if (!appliesTo(player)) {
 			return;
 		}
-		if (player.getInventory().getSelectedSlot() == before.selectedSlot()) {
+		if (player.getInventory().selected == before.selectedSlot()) {
 			restock(player, InteractionHand.MAIN_HAND, before.mainHand());
 		}
 		restock(player, InteractionHand.OFF_HAND, before.offHand());
@@ -104,7 +103,7 @@ public final class HandRestock {
 		inventory.setItem(slot, ItemStack.EMPTY);
 		player.setItemInHand(hand, replacement);
 		if (!leftover.isEmpty()) {
-			inventory.placeItemBackInInventory(leftover, Prediction.SERVER_ONLY); // drops it if the inventory is full
+			inventory.placeItemBackInInventory(leftover); // drops it if the inventory is full
 		}
 	}
 
@@ -122,8 +121,11 @@ public final class HandRestock {
 			|| used.is(Items.BUCKET) || used.is(Items.GLASS_BOTTLE)) {
 			return true;
 		}
-		UseRemainder remainder = used.get(DataComponents.USE_REMAINDER);
-		return remainder != null && now.is(remainder.convertInto().item());
+		if (now.is(used.getItem().getCraftingRemainingItem())) {
+			return true;
+		}
+		FoodProperties food = used.get(DataComponents.FOOD);
+		return food != null && food.usingConvertsTo().filter(remainder -> now.is(remainder.getItem())).isPresent();
 	}
 
 	/** Main inventory first (bottom-right to top-left), then other hotbar slots if allowed. */
@@ -135,7 +137,7 @@ public final class HandRestock {
 		}
 		if (fromHotbar) {
 			for (int slot = 0; slot < Inventory.getSelectionSize(); slot++) {
-				if (slot != inventory.getSelectedSlot() && isReplacement(inventory.getItem(slot), used)) {
+				if (slot != inventory.selected && isReplacement(inventory.getItem(slot), used)) {
 					return slot;
 				}
 			}

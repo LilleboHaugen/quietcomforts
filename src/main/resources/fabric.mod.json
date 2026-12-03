@@ -27,10 +27,10 @@
 		]
 	},
 	"depends": {
-		"fabricloader": ">=0.18.0",
-		"minecraft": "~26.3",
-		"java": ">=25",
-		"fabric-api": ">=0.166.2"
+		"fabricloader": ">=0.16.0",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": ">=0.116.0"
 	},
 	"mixins": [
 		"quietcomforts.mixins.json",
@@ -40,7 +40,7 @@
 		}
 	],
 	"recommends": {
-		"yet_another_config_lib_v3": ">=3.9.7",
-		"modmenu": ">=21.0.1"
+		"yet_another_config_lib_v3": ">=3.8.0",
+		"modmenu": ">=11.0.0"
 	}
 }

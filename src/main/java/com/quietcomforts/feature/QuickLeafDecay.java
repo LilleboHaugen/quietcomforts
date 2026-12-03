@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.quietcomforts.config.ConfigManager;
 import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLevelEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
@@ -45,7 +45,7 @@ public final class QuickLeafDecay {
 	}
 
 	public static void init() {
-		ServerLevelEvents.UNLOAD.register((server, level) -> {
+		ServerWorldEvents.UNLOAD.register((server, level) -> {
 			DEADLINES.remove(level);
 			ATTEMPTS.remove(level);
 		});

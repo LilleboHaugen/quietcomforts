@@ -6,13 +6,13 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.quietcomforts.feature.despawn.DespawnState;
 import com.quietcomforts.feature.despawn.TidyDespawning;
 import net.minecraft.world.DifficultyInstance;
-import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ServerLevelAccessor;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -40,7 +40,7 @@ abstract class MobMixin implements TidyDespawning.DespawnCache {
 	}
 
 	/** Picking up an item normally sets {@code persistenceRequired}; skip that unless the mob should keep it. */
-	@WrapOperation(method = "equipItemIfPossible", at = @At(value = "FIELD", target = "Lnet/minecraft/world/entity/Mob;persistenceRequired:Z", opcode = Opcodes.PUTFIELD))
+	@WrapOperation(method = "setItemSlotAndDropWhenKilled", at = @At(value = "FIELD", target = "Lnet/minecraft/world/entity/Mob;persistenceRequired:Z", opcode = Opcodes.PUTFIELD))
 	private void quietcomforts$pickupPersistence(Mob self, boolean value, Operation<Void> original) {
 		if (!TidyDespawning.enabled() || TidyDespawning.keepsPickupPersistence(self)) {
 			original.call(self, value);
@@ -55,6 +55,15 @@ abstract class MobMixin implements TidyDespawning.DespawnCache {
 		}
 	}
 
+	/**
+	 * Any change to a slot forgets that it held a picked-up item. Pickups set the mark again right afterwards (see
+	 * {@link #quietcomforts$markPicked}), so only items the mob didn't pick up lose it.
+	 */
+	@Inject(method = "setItemSlot", at = @At("HEAD"))
+	private void quietcomforts$forgetPickedSlot(EquipmentSlot slot, ItemStack itemStack, CallbackInfo ci) {
+		TidyDespawning.clearPicked((Mob) (Object) this, slot);
+	}
+
 	@Inject(method = "setPersistenceRequired", at = @At("HEAD"), cancellable = true)
 	private void quietcomforts$spawnerPersistence(CallbackInfo ci) {
 		if (TidyDespawning.blocksSpawnerPersistence((Mob) (Object) this)) {
@@ -63,13 +72,13 @@ abstract class MobMixin implements TidyDespawning.DespawnCache {
 	}
 
 	@Inject(method = "finalizeSpawn", at = @At("HEAD"))
-	private void quietcomforts$recordSpawnReason(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, @Nullable SpawnGroupData groupData, CallbackInfoReturnable<SpawnGroupData> cir) {
+	private void quietcomforts$recordSpawnReason(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData groupData, CallbackInfoReturnable<SpawnGroupData> cir) {
 		if (!TidyDespawning.enabled()) {
 			return;
 		}
-		if (reason == EntitySpawnReason.SPAWNER) {
+		if (reason == MobSpawnType.SPAWNER) {
 			TidyDespawning.markSpawnSource((Mob) (Object) this, DespawnState.Source.SPAWNER, Optional.empty());
-		} else if (reason == EntitySpawnReason.TRIAL_SPAWNER && TidyDespawning.state((Mob) (Object) this).source() != DespawnState.Source.TRIAL_SPAWNER) {
+		} else if (reason == MobSpawnType.TRIAL_SPAWNER && TidyDespawning.state((Mob) (Object) this).source() != DespawnState.Source.TRIAL_SPAWNER) {
 			TidyDespawning.markSpawnSource((Mob) (Object) this, DespawnState.Source.TRIAL_SPAWNER, Optional.empty());
 		}
 	}

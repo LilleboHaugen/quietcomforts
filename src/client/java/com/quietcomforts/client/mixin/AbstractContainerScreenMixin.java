@@ -3,15 +3,13 @@ package com.quietcomforts.client.mixin;
 import com.quietcomforts.client.feature.ContainerButtons;
 import com.quietcomforts.client.feature.InventorySortingClient;
 import com.quietcomforts.client.feature.TrashCanClient;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -45,31 +43,31 @@ public abstract class AbstractContainerScreenMixin extends Screen {
 		quietcomforts$placeButtons();
 	}
 
-	@Inject(method = "extractRenderState", at = @At("HEAD"))
-	private void quietcomforts$followScreen(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+	@Inject(method = "render", at = @At("HEAD"))
+	private void quietcomforts$followScreen(GuiGraphics graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
 		quietcomforts$placeButtons();
 	}
 
 	/** Runs once the screen's widgets (recipe book, text boxes) have passed on the click, as vanilla's own keys do. */
 	@Inject(method = "mouseClicked", cancellable = true, at = @At(value = "INVOKE", ordinal = 0,
-		target = "Lnet/minecraft/client/KeyMapping;matchesMouse(Lnet/minecraft/client/input/MouseButtonEvent;)Z"))
-	private void quietcomforts$sortOnClick(MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
-		if (TrashCanClient.TRASH_KEY.matchesMouse(event) && quietcomforts$trash()) {
+		target = "Lnet/minecraft/client/KeyMapping;matchesMouse(I)Z"))
+	private void quietcomforts$sortOnClick(double mouseX, double mouseY, int button, CallbackInfoReturnable<Boolean> cir) {
+		if (TrashCanClient.TRASH_KEY.matchesMouse(button) && quietcomforts$trash()) {
 			cir.setReturnValue(true);
-		} else if (InventorySortingClient.SORT_KEY.matchesMouse(event)
-			&& quietcomforts$sort(minecraft.options.keyPickItem.matchesMouse(event))) {
+		} else if (InventorySortingClient.SORT_KEY.matchesMouse(button)
+			&& quietcomforts$sort(minecraft.options.keyPickItem.matchesMouse(button))) {
 			cir.setReturnValue(true);
 		}
 	}
 
 	/** Same spot vanilla checks the inventory key, so typing in an anvil or search box never sorts. */
 	@Inject(method = "keyPressed", cancellable = true, at = @At(value = "INVOKE", ordinal = 0,
-		target = "Lnet/minecraft/client/KeyMapping;matches(Lnet/minecraft/client/input/KeyEvent;)Z"))
-	private void quietcomforts$sortOnKey(KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
-		if (TrashCanClient.TRASH_KEY.matches(event) && quietcomforts$trash()) {
+		target = "Lnet/minecraft/client/KeyMapping;matches(II)Z"))
+	private void quietcomforts$sortOnKey(int keyCode, int scanCode, int modifiers, CallbackInfoReturnable<Boolean> cir) {
+		if (TrashCanClient.TRASH_KEY.matches(keyCode, scanCode) && quietcomforts$trash()) {
 			cir.setReturnValue(true);
-		} else if (InventorySortingClient.SORT_KEY.matches(event)
-			&& quietcomforts$sort(minecraft.options.keyPickItem.matches(event))) {
+		} else if (InventorySortingClient.SORT_KEY.matches(keyCode, scanCode)
+			&& quietcomforts$sort(minecraft.options.keyPickItem.matches(keyCode, scanCode))) {
 			cir.setReturnValue(true);
 		}
 	}

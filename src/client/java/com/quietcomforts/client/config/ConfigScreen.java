@@ -95,6 +95,8 @@ public final class ConfigScreen {
 			.option(feature("merge_xp_orbs", () -> c.mergeXpOrbs.enabled, v -> c.mergeXpOrbs.enabled = v))
 			.option(feature("portal_memory", () -> c.portalMemory.enabled, v -> c.portalMemory.enabled = v))
 			.option(feature("skip_experimental_warning", () -> c.skipExperimentalWarning.enabled, v -> c.skipExperimentalWarning.enabled = v))
+			.option(featureBuilder("seamless_item_models", () -> c.seamlessItemModels.enabled, v -> c.seamlessItemModels.enabled = v)
+				.flag(OptionFlag.ASSET_RELOAD).build())
 			.option(restartFeature("attribute_limits", () -> c.attributeLimits.enabled, v -> c.attributeLimits.enabled = v))
 			.group(section("tidy_despawning", () -> c.tidyDespawning.enabled, v -> c.tidyDespawning.enabled = v,
 				toggle("tidy_despawning", "spawner_mobs", d.tidyDespawning.spawnerMobs, () -> c.tidyDespawning.spawnerMobs, v -> c.tidyDespawning.spawnerMobs = v)))

@@ -121,6 +121,7 @@ public final class ConfigManager {
 		c.swingThroughGrass = Objects.requireNonNullElse(c.swingThroughGrass, d.swingThroughGrass);
 		c.skipExperimentalWarning = Objects.requireNonNullElse(c.skipExperimentalWarning, d.skipExperimentalWarning);
 		c.hideOwnEffectParticles = Objects.requireNonNullElse(c.hideOwnEffectParticles, d.hideOwnEffectParticles);
+		c.seamlessItemModels = Objects.requireNonNullElse(c.seamlessItemModels, d.seamlessItemModels);
 
 		c.rainBoost = Objects.requireNonNullElse(c.rainBoost, d.rainBoost);
 		c.rainBoost.chance = clamp(c.rainBoost.chance, 1, 50);
