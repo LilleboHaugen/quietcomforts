@@ -47,6 +47,7 @@ public final class ConfigScreen {
 			.option(feature("quick_leaf_decay", () -> c.quickLeafDecay.enabled, v -> c.quickLeafDecay.enabled = v))
 			.option(feature("swing_through_grass", () -> c.swingThroughGrass.enabled, v -> c.swingThroughGrass.enabled = v))
 			.option(feature("hide_own_effect_particles", () -> c.hideOwnEffectParticles.enabled, v -> c.hideOwnEffectParticles.enabled = v))
+			.option(feature("mod_name_tooltips", () -> c.modNameTooltips.enabled, v -> c.modNameTooltips.enabled = v))
 			.option(feature("trash_can", () -> c.trashCan.enabled, v -> c.trashCan.enabled = v))
 			.group(section("easy_harvest", () -> c.easyHarvest.enabled, v -> c.easyHarvest.enabled = v,
 				toggle("easy_harvest", "require_hoe", d.easyHarvest.requireHoe, () -> c.easyHarvest.requireHoe, v -> c.easyHarvest.requireHoe = v),

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 (Minecraft 26.3)
+
+**Comforts**
+- Mod Name in Tooltips: the item's mod in blue italics at the bottom of every tooltip, like JEI's, in every menu.
+  JEI notices it and stops adding its own line.
+
 ## 1.0.0 (Minecraft 26.3)
 
 First stable release. Every feature is off until you turn it on in Mod Menu → Quiet Comforts.

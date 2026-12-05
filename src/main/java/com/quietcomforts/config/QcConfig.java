@@ -28,6 +28,7 @@ public final class QcConfig {
 	public AttributeLimits attributeLimits = new AttributeLimits();
 	public HandRestock handRestock = new HandRestock();
 	public DurabilityTooltips durabilityTooltips = new DurabilityTooltips();
+	public Toggle modNameTooltips = new Toggle();
 	public Toggle swingThroughGrass = new Toggle();
 	public Toggle skipExperimentalWarning = new Toggle();
 	public Toggle hideOwnEffectParticles = new Toggle();
