@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1+1.21.1 (Minecraft 1.21.1)
+
+**Fixes**
+- Seamless Item Models now closes the gaps properly. The main cause was vanilla pulling each face's texture slightly
+  toward its centre when a model is baked, which slid the front and back of an item away from its edges. Item models
+  now undo that pull (block models keep it). Side strips on a pixel's left and right edges also grew the wrong way.
+
 ## 1.0.0+1.21.1 (Minecraft 1.21.1)
 
 A backport of 1.0.0 to Minecraft 1.21.1, with every feature and setting of the 26.3 version, plus one new toggle.
