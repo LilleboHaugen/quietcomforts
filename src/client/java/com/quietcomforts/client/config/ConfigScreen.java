@@ -49,6 +49,7 @@ public final class ConfigScreen {
 			.option(feature("hide_own_effect_particles", () -> c.hideOwnEffectParticles.enabled, v -> c.hideOwnEffectParticles.enabled = v))
 			.option(feature("mod_name_tooltips", () -> c.modNameTooltips.enabled, v -> c.modNameTooltips.enabled = v))
 			.option(feature("trash_can", () -> c.trashCan.enabled, v -> c.trashCan.enabled = v))
+			.option(feature("fuel_slot_first", () -> c.fuelSlotFirst.enabled, v -> c.fuelSlotFirst.enabled = v))
 			.group(section("easy_harvest", () -> c.easyHarvest.enabled, v -> c.easyHarvest.enabled = v,
 				toggle("easy_harvest", "require_hoe", d.easyHarvest.requireHoe, () -> c.easyHarvest.requireHoe, v -> c.easyHarvest.requireHoe = v),
 				toggle("easy_harvest", "hoe_area", d.easyHarvest.hoeArea, () -> c.easyHarvest.hoeArea, v -> c.easyHarvest.hoeArea = v)))

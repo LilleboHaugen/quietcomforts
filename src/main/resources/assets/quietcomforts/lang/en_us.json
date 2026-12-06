@@ -95,6 +95,8 @@
 	"quietcomforts.trash_can.tooltip.empty": "Trash Can\nClick while holding a stack to delete it",
 	"quietcomforts.trash_can.tooltip.holding": "Trash Can: %sx %s\nClick with an empty hand to take it back\nGone for good when this screen closes",
 	"key.quietcomforts.trash_item": "Trash Hovered Item",
+	"quietcomforts.feature.fuel_slot_first": "Fuel Slot First",
+	"quietcomforts.feature.fuel_slot_first.desc": "Shift-clicking coal, charcoal or a block of coal into a furnace, smoker or blast furnace always fills the fuel slot, even when a mod gives that item a recipe there. If the fuel slot is full, it goes to the input slot as usual. Packs can add more items with the tag quietcomforts:fuel_slot_first. On a server, the server needs Quiet Comforts with this turned on too.",
 	"quietcomforts.feature.hide_own_effect_particles": "Hide Own Effect Particles",
 	"quietcomforts.feature.hide_own_effect_particles.desc": "In first person, the swirls from your own potion and other status effects aren't shown, so they don't drift across your view. Everyone else's effects, and yours in third person, still show."
 }

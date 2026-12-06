@@ -16,6 +16,7 @@ Conveniences that save clicks without changing how the game plays.
   alone.
 - **Trash Can**: a small button by your inventory deletes the stack you're holding. Changed your mind? Click it again
   with an empty hand to take the stack back, until you close the screen.
+- **Fuel Slot First**: shift-clicked coal always lands in a furnace's fuel slot, even when a mod gives coal a recipe.
 - **Quick Leaf Decay**: leaves fall within a second or so after you cut down a tree, with their usual drops. Each leaf shrinks away and bursts with a soft pop.
 - **Durability in Tooltips**: see how much durability an item has left, as numbers, a bar or words.
 - **Mod Name in Tooltips**: see which mod an item comes from, at the bottom of its tooltip, in every menu.
@@ -48,5 +49,6 @@ Vanilla annoyances, lag and limits.
 - **Servers:** install it on the server for the gameplay features. Inventory Sorting and Trash Can need it on both the
   server and the client. Settings live in `config/quietcomforts.json`.
 - **Pack makers:** data pack tags control Easy Harvest (`quietcomforts:easy_harvest/never_harvest`, `.../no_area`,
-  the hoe tiers) and what the Trash Can refuses (`quietcomforts:cannot_trash`).
+  the hoe tiers), what the Trash Can refuses (`quietcomforts:cannot_trash`) and which fuels go to the fuel slot first
+  (`quietcomforts:fuel_slot_first`).
 - **Open source** under CC0: [source code and issues on GitHub](https://github.com/LilleboHaugen/quietcomforts).

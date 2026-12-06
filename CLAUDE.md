@@ -39,6 +39,7 @@ gameplay changes) and **Fixes & Performance** (vanilla annoyances, lag, limits).
 | Hide Own Effect Particles | Comforts | `hideOwnEffectParticles` | client feature/HideOwnEffectParticles |
 | Inventory Sorting | Comforts | `inventorySorting` | feature/InventorySorting (server checks + moves), client feature/InventorySortingClient (key, order), ContainerButtons, client mixin/AbstractContainerScreenMixin |
 | Trash Can | Comforts | `trashCan` | feature/TrashCan (server moves, in-memory can), mixin/ServerPlayerMixin (screen close), client feature/TrashCanClient, ContainerButtons, client mixin/AbstractContainerScreenMixin, tag `cannot_trash` |
+| Fuel Slot First | Comforts | `fuelSlotFirst` | feature/FuelSlotFirst, mixin/AbstractFurnaceMenuMixin, tag `fuel_slot_first` |
 
 ## Adding a feature
 1. Check vanilla code before hooking it: `scripts/mc-src.sh` unpacks sources to `build/mc-src/{common,client}`;

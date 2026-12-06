@@ -35,6 +35,8 @@ public final class QcConfig {
 	public InventorySorting inventorySorting = new InventorySorting();
 	/** Needs the mod on the server too, with the feature turned on there. */
 	public Toggle trashCan = new Toggle();
+	/** Needs the mod on the server too, with the feature turned on there. */
+	public Toggle fuelSlotFirst = new Toggle();
 
 	/** A feature with nothing to set but on/off. */
 	public static final class Toggle {
