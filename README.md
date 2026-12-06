@@ -13,7 +13,7 @@ file, `config/quietcomforts.json`, the same for every world.
 - **Hand Restock**: using up the last item in your hand pulls the same item in from your inventory.
 - **Inventory Sorting**: a button (or middle-click) sorts a container or your inventory.
 - **Trash Can**: a button by your inventory deletes the held stack, with an undo until you close the screen.
-- **Quick Leaf Decay**: leaves fall within a second after a tree is cut.
+- **Quick Leaf Decay**: leaves fall within a second after a tree is cut, each one shrinking away with a little pop.
 - **Durability in Tooltips**: numbers, a bar or words.
 - **Mod Name in Tooltips**: which mod an item comes from, at the bottom of its tooltip, in every menu.
 - **Swing Through Grass**: hit mobs behind tall grass and flowers.

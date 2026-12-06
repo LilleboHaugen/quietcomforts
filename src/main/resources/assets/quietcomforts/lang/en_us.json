@@ -12,7 +12,7 @@
 	"quietcomforts.feature.sturdy_farmland": "Sturdy Farmland",
 	"quietcomforts.feature.sturdy_farmland.desc": "Farmland stays farmland when players or mobs jump or land on it. Fall damage still applies.",
 	"quietcomforts.feature.quick_leaf_decay": "Quick Leaf Decay",
-	"quietcomforts.feature.quick_leaf_decay.desc": "After you cut down a tree, its leaves fall within a second or so instead of slowly over minutes. Saplings, sticks and apples drop as usual.",
+	"quietcomforts.feature.quick_leaf_decay.desc": "After you cut down a tree, its leaves fall within a second or so instead of slowly over minutes. Each leaf shrinks away and bursts with a soft pop. Saplings, sticks and apples drop as usual.",
 	"quietcomforts.feature.portal_memory": "Portal Memory",
 	"quietcomforts.feature.portal_memory.desc": "Going back through a Nether portal brings you out where you came in, instead of at whichever portal happens to be closest. Handy when several players build portals near each other.",
 	"quietcomforts.feature.merge_xp_orbs": "Merge XP Orbs",

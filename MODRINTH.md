@@ -16,7 +16,7 @@ Conveniences that save clicks without changing how the game plays.
   alone.
 - **Trash Can**: a small button by your inventory deletes the stack you're holding. Changed your mind? Click it again
   with an empty hand to take the stack back, until you close the screen.
-- **Quick Leaf Decay**: leaves fall within a second or so after you cut down a tree, with their usual drops.
+- **Quick Leaf Decay**: leaves fall within a second or so after you cut down a tree, with their usual drops. Each leaf shrinks away and bursts with a soft pop.
 - **Durability in Tooltips**: see how much durability an item has left, as numbers, a bar or words.
 - **Mod Name in Tooltips**: see which mod an item comes from, at the bottom of its tooltip, in every menu.
 - **Swing Through Grass**: hit mobs behind tall grass and flowers without mowing the grass first.

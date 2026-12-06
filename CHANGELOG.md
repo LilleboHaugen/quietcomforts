@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 (Minecraft 26.3)
+
+**Comforts**
+- Quick Leaf Decay: each leaf now pops when it decays. It swells a little, shrinks away and bursts into leaf
+  particles with a soft pop sound, in its own biome colour. Players without the mod on their client still get the
+  burst and the sound.
+
 ## 1.1.0 (Minecraft 26.3)
 
 **Comforts**

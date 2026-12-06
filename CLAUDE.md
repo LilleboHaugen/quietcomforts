@@ -26,7 +26,7 @@ gameplay changes) and **Fixes & Performance** (vanilla annoyances, lag, limits).
 | Sturdy Farmland | Tweaks | `sturdyFarmland` | mixin/FarmlandBlockMixin |
 | Easy Harvest | Comforts | `easyHarvest` | feature/EasyHarvest, tags in `data/quietcomforts/tags/*/easy_harvest/` |
 | Rain Boosts Growth | Tweaks | `rainBoost` | feature/RainBoost, mixin/rain/* |
-| Quick Leaf Decay | Comforts | `quickLeafDecay` | feature/QuickLeafDecay, mixin/ServerLevelMixin |
+| Quick Leaf Decay | Comforts | `quickLeafDecay` | feature/QuickLeafDecay (+ pop packet), mixin/ServerLevelMixin, client feature/LeafPopClient (animation), client mixin/LevelRendererMixin (mesh-live signal) |
 | Portal Memory | Fixes | `portalMemory` | feature/PortalMemory, mixin/NetherPortalBlockMixin |
 | Cozy Campfires | Tweaks | `cozyCampfires` | feature/CozyCampfires |
 | Tidy Despawning | Fixes | `tidyDespawning` | feature/despawn/*, mixin/MobMixin (+ related spawner/enderman mixins) |
