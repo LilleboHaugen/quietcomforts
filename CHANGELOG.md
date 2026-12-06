@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.1 (Minecraft 26.3)
+
+**Fixes**
+- Quick Leaf Decay: leaves of a cut tree now fall even where they touch another tree. Each leaf only counts logs it
+  reaches through leaves of its own kind, so oak leaves are no longer held up by a birch next to them. The kind comes
+  from the block name (`x_leaves` and `x_log`), so modded trees work too. Leaves without a matching log name, and
+  leaves that touch a log directly, behave as before.
+
 ## 1.1.0 (Minecraft 26.3)
 
 **Comforts**
