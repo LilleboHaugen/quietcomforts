@@ -9,11 +9,12 @@ Small comforts, light gameplay tweaks, and a few fixes and performance features 
 file, `config/quietcomforts.json`, the same for every world.
 
 **Comforts**
-- **Easy Harvest**: right-click ripe crops to harvest and replant; better hoes harvest an area.
+- **Easy Harvest**: right-click ripe crops to harvest and replant.
 - **Hand Restock**: using up the last item in your hand pulls the same item in from your inventory.
 - **Inventory Sorting**: a button (or middle-click) sorts a container or your inventory.
 - **Trash Can**: a button by your inventory deletes the held stack, with an undo until you close the screen.
-- **Quick Leaf Decay**: leaves fall within a second after a tree is cut.
+- **Fuel Slot First**: shift-clicked coal goes to the furnace's fuel slot even when it could also be smelted.
+- **Quick Leaf Decay**: leaves fall within a second after a tree is cut, each one shrinking away with a little pop.
 - **Durability in Tooltips**: numbers, a bar or words.
 - **Mod Name in Tooltips**: which mod an item comes from, at the bottom of its tooltip, in every menu.
 - **Swing Through Grass**: hit mobs behind tall grass and flowers.
@@ -21,8 +22,6 @@ file, `config/quietcomforts.json`, the same for every world.
 
 **Tweaks**
 - **Sturdy Farmland**: jumping on farmland doesn't trample it.
-- **Rain Boosts Growth**: plants grow faster in the rain.
-- **Cozy Campfires**: a lit campfire nearby gives Regeneration.
 
 **Fixes & Performance**
 - **Merge XP Orbs**: nearby orbs merge and are collected instantly.

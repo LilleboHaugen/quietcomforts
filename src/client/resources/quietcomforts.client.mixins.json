@@ -6,6 +6,7 @@
 		"AbstractContainerScreenMixin",
 		"CreateWorldScreenMixin",
 		"LivingEntityEffectParticlesMixin",
+		"LevelRendererMixin",
 		"LocalPlayerMixin",
 		"MultiPlayerGameModeAccessor",
 		"WorldOpenFlowsMixin"

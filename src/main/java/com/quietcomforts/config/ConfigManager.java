@@ -122,18 +122,13 @@ public final class ConfigManager {
 		c.skipExperimentalWarning = Objects.requireNonNullElse(c.skipExperimentalWarning, d.skipExperimentalWarning);
 		c.hideOwnEffectParticles = Objects.requireNonNullElse(c.hideOwnEffectParticles, d.hideOwnEffectParticles);
 
-		c.rainBoost = Objects.requireNonNullElse(c.rainBoost, d.rainBoost);
-		c.rainBoost.chance = clamp(c.rainBoost.chance, 1, 50);
-
-		c.cozyCampfires = Objects.requireNonNullElse(c.cozyCampfires, d.cozyCampfires);
-		c.cozyCampfires.radius = clamp(c.cozyCampfires.radius, 4, 32);
-
 		c.durabilityTooltips = Objects.requireNonNullElse(c.durabilityTooltips, d.durabilityTooltips);
 		c.durabilityTooltips.style = Objects.requireNonNullElse(c.durabilityTooltips.style, d.durabilityTooltips.style);
 
 		c.inventorySorting = Objects.requireNonNullElse(c.inventorySorting, d.inventorySorting);
 		c.inventorySorting.method = Objects.requireNonNullElse(c.inventorySorting.method, d.inventorySorting.method);
 		c.trashCan = Objects.requireNonNullElse(c.trashCan, d.trashCan);
+		c.fuelSlotFirst = Objects.requireNonNullElse(c.fuelSlotFirst, d.fuelSlotFirst);
 
 		c.attributeLimits = Objects.requireNonNullElse(c.attributeLimits, d.attributeLimits);
 		// Non-finite numbers can't be written to JSON (saving would fail), so they're dropped here.
@@ -150,9 +145,5 @@ public final class ConfigManager {
 
 	private static <T> List<T> list(List<T> list) {
 		return list == null ? new ArrayList<>() : new ArrayList<>(list.stream().filter(Objects::nonNull).toList());
-	}
-
-	private static int clamp(int value, int min, int max) {
-		return Math.max(min, Math.min(max, value));
 	}
 }

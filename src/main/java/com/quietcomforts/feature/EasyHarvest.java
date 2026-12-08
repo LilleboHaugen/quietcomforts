@@ -43,8 +43,8 @@ import java.util.List;
 
 /**
  * Easy Harvest: right-click a ripe crop to harvest and replant it; sugar cane and cactus are cut above the bottom
- * block. Better hoes harvest an area. The harvest is shown to everyone (break particles, sounds and a game event for
- * sculk sensors), and protection mods can refuse it through Fabric's block-break event.
+ * block. The harvest is shown to everyone (break particles, sounds and a game event for sculk sensors), and protection
+ * mods can refuse it through Fabric's block-break event.
  *
  * <p>The client only predicts the harvest (arm swing) from its own copy of the config; the server decides.
  *
@@ -52,16 +52,11 @@ import java.util.List;
  * replants.
  *
  * <p>Tags (data packs can extend them): {@code quietcomforts:easy_harvest/never_harvest} blocks that are never harvested,
- * {@code .../hoe_never_required}, {@code .../no_area} (only harvested one at a time), and the hoe tiers
- * {@code .../low_tier_hoes}, {@code .../mid_tier_hoes}, {@code .../high_tier_hoes}.
+ * and {@code .../hoe_never_required}.
  */
 public final class EasyHarvest {
 	public static final TagKey<Block> NEVER_HARVEST = blockTag("never_harvest");
 	public static final TagKey<Block> HOE_NEVER_REQUIRED = blockTag("hoe_never_required");
-	public static final TagKey<Block> NO_AREA = blockTag("no_area");
-	public static final TagKey<Item> LOW_TIER_HOES = itemTag("low_tier_hoes");
-	public static final TagKey<Item> MID_TIER_HOES = itemTag("mid_tier_hoes");
-	public static final TagKey<Item> HIGH_TIER_HOES = itemTag("high_tier_hoes");
 
 	/** A little more than breaking a block by hand (0.005), since a harvest also replants. */
 	private static final float EXHAUSTION = 0.008F;
@@ -89,9 +84,6 @@ public final class EasyHarvest {
 				if (!harvestCrop(serverLevel, player, hand, pos, state)) {
 					return InteractionResult.FAIL;
 				}
-				if (config.hoeArea && isHoe(held) && !state.is(NO_AREA)) {
-					harvestArea(serverLevel, player, hand, pos, held, config);
-				}
 			}
 			return InteractionResult.SUCCESS;
 		}
@@ -106,45 +98,6 @@ public final class EasyHarvest {
 	private static boolean isRestricted(Player player, Level level, BlockPos pos) {
 		GameType gameType = player.gameMode();
 		return gameType != null && player.blockActionRestricted(level, pos, gameType);
-	}
-
-	/** Low tier: plus shape. Mid tier: 3×3. High tier: diamond shape two blocks out. */
-	private static void harvestArea(ServerLevel level, Player player, InteractionHand hand, BlockPos center, ItemStack hoe, QcConfig.EasyHarvest config) {
-		int radius;
-		boolean diamond;
-		if (hoe.is(HIGH_TIER_HOES)) {
-			radius = 2;
-			diamond = true;
-		} else if (hoe.is(MID_TIER_HOES)) {
-			radius = 1;
-			diamond = false;
-		} else if (hoe.is(LOW_TIER_HOES)) {
-			radius = 1;
-			diamond = true;
-		} else {
-			return;
-		}
-		for (int x = -radius; x <= radius; x++) {
-			for (int z = -radius; z <= radius; z++) {
-				if ((x != 0 || z != 0) && (!diamond || Math.abs(x) + Math.abs(z) <= radius)
-					&& !harvestNeighbour(level, player, hand, center.offset(x, 0, z), config)) {
-					return;
-				}
-			}
-		}
-	}
-
-	/** Harvests one neighbour if it's ready. Returns false once the hoe is gone, to stop the area harvest. */
-	private static boolean harvestNeighbour(ServerLevel level, Player player, InteractionHand hand, BlockPos pos, QcConfig.EasyHarvest config) {
-		ItemStack held = player.getItemInHand(hand);
-		if (!isHoe(held)) {
-			return false;
-		}
-		BlockState state = level.getBlockState(pos);
-		if (isReplantable(state) && isMature(state) && !state.is(NO_AREA) && !isRestricted(player, level, pos) && canHarvestWith(state, held, config)) {
-			harvestCrop(level, player, hand, pos, state);
-		}
-		return true;
 	}
 
 	/** Harvests and replants one crop. Returns false if a protection mod refused. */
@@ -287,7 +240,7 @@ public final class EasyHarvest {
 		if (stack.isEmpty()) {
 			return false;
 		}
-		if (stack.is(ItemTags.HOES) || stack.is(LOW_TIER_HOES) || stack.is(MID_TIER_HOES) || stack.is(HIGH_TIER_HOES)) {
+		if (stack.is(ItemTags.HOES)) {
 			return true;
 		}
 		var transformer = stack.get(DataComponents.BLOCK_TRANSFORMER);
@@ -296,9 +249,5 @@ public final class EasyHarvest {
 
 	private static TagKey<Block> blockTag(String name) {
 		return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(QuietComforts.MOD_ID, "easy_harvest/" + name));
-	}
-
-	private static TagKey<Item> itemTag(String name) {
-		return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(QuietComforts.MOD_ID, "easy_harvest/" + name));
 	}
 }

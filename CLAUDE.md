@@ -25,10 +25,8 @@ gameplay changes) and **Fixes & Performance** (vanilla annoyances, lag, limits).
 |---|---|---|---|
 | Sturdy Farmland | Tweaks | `sturdyFarmland` | mixin/FarmlandBlockMixin |
 | Easy Harvest | Comforts | `easyHarvest` | feature/EasyHarvest, tags in `data/quietcomforts/tags/*/easy_harvest/` |
-| Rain Boosts Growth | Tweaks | `rainBoost` | feature/RainBoost, mixin/rain/* |
-| Quick Leaf Decay | Comforts | `quickLeafDecay` | feature/QuickLeafDecay, mixin/ServerLevelMixin |
+| Quick Leaf Decay | Comforts | `quickLeafDecay` | feature/QuickLeafDecay (+ pop packet), mixin/ServerLevelMixin, client feature/LeafPopClient (animation), client mixin/LevelRendererMixin (mesh-live signal) |
 | Portal Memory | Fixes | `portalMemory` | feature/PortalMemory, mixin/NetherPortalBlockMixin |
-| Cozy Campfires | Tweaks | `cozyCampfires` | feature/CozyCampfires |
 | Tidy Despawning | Fixes | `tidyDespawning` | feature/despawn/*, mixin/MobMixin (+ related spawner/enderman mixins) |
 | Merge XP Orbs | Fixes | `mergeXpOrbs` | feature/XpOrbMerging, mixin/ExperienceOrbMixin |
 | Higher Attribute Limits | Fixes | `attributeLimits` | feature/HigherAttributeLimits |
@@ -39,6 +37,7 @@ gameplay changes) and **Fixes & Performance** (vanilla annoyances, lag, limits).
 | Hide Own Effect Particles | Comforts | `hideOwnEffectParticles` | client feature/HideOwnEffectParticles |
 | Inventory Sorting | Comforts | `inventorySorting` | feature/InventorySorting (server checks + moves), client feature/InventorySortingClient (key, order), ContainerButtons, client mixin/AbstractContainerScreenMixin |
 | Trash Can | Comforts | `trashCan` | feature/TrashCan (server moves, in-memory can), mixin/ServerPlayerMixin (screen close), client feature/TrashCanClient, ContainerButtons, client mixin/AbstractContainerScreenMixin, tag `cannot_trash` |
+| Fuel Slot First | Comforts | `fuelSlotFirst` | feature/FuelSlotFirst, mixin/AbstractFurnaceMenuMixin, tag `fuel_slot_first` |
 
 ## Adding a feature
 1. Check vanilla code before hooking it: `scripts/mc-src.sh` unpacks sources to `build/mc-src/{common,client}`;
@@ -65,5 +64,5 @@ Ids that are saved or sent (attachments, packets, tags, config field names) are 
 config field means bumping `QcConfig.CURRENT_VERSION` and migrating in `ConfigManager.sanitize`. Note changes in
 `CHANGELOG.md`. To test in game, bump `version` in `gradle.properties`, then:
 ```bash
-P="$HOME/Library/Application Support/ModrinthApp/profiles/Vanilla Reimagined/mods"; rm "$P"/quietcomforts-*.jar; cp build/libs/quietcomforts-<version>.jar "$P/"
+P="$HOME/Library/Application Support/ModrinthApp/profiles/Second Nature/mods"; rm "$P"/quietcomforts-*.jar; cp build/libs/quietcomforts-<version>.jar "$P/"
 ```

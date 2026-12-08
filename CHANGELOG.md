@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.1 (Minecraft 26.3)
+
+**Comforts**
+- New: Fuel Slot First. Shift-clicking coal, charcoal or a block of coal into a furnace, smoker or blast furnace
+  fills the fuel slot, even when a mod gives the item a recipe there. More items can be added with the item tag
+  `quietcomforts:fuel_slot_first`.
+- Quick Leaf Decay: each leaf now pops when it decays. It swells a little, shrinks away and bursts into leaf
+  particles with a soft pop sound, in its own biome colour. Players without the mod on their client still get the
+  burst and the sound.
+- Easy Harvest: removed area harvesting with better hoes, along with its setting and the tags
+  `quietcomforts:easy_harvest/no_area`, `.../low_tier_hoes`, `.../mid_tier_hoes` and `.../high_tier_hoes`.
+
+**Tweaks**
+- Removed Rain Boosts Growth and Cozy Campfires. Their settings are dropped from the config file.
+
 ## 1.1.0 (Minecraft 26.3)
 
 **Comforts**

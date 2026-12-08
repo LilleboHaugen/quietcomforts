@@ -10,7 +10,6 @@ import dev.isxander.yacl3.api.OptionGroup;
 import dev.isxander.yacl3.api.YetAnotherConfigLib;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.api.controller.EnumControllerBuilder;
-import dev.isxander.yacl3.api.controller.IntegerSliderControllerBuilder;
 import dev.isxander.yacl3.api.controller.TickBoxControllerBuilder;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
@@ -49,9 +48,9 @@ public final class ConfigScreen {
 			.option(feature("hide_own_effect_particles", () -> c.hideOwnEffectParticles.enabled, v -> c.hideOwnEffectParticles.enabled = v))
 			.option(feature("mod_name_tooltips", () -> c.modNameTooltips.enabled, v -> c.modNameTooltips.enabled = v))
 			.option(feature("trash_can", () -> c.trashCan.enabled, v -> c.trashCan.enabled = v))
+			.option(feature("fuel_slot_first", () -> c.fuelSlotFirst.enabled, v -> c.fuelSlotFirst.enabled = v))
 			.group(section("easy_harvest", () -> c.easyHarvest.enabled, v -> c.easyHarvest.enabled = v,
-				toggle("easy_harvest", "require_hoe", d.easyHarvest.requireHoe, () -> c.easyHarvest.requireHoe, v -> c.easyHarvest.requireHoe = v),
-				toggle("easy_harvest", "hoe_area", d.easyHarvest.hoeArea, () -> c.easyHarvest.hoeArea, v -> c.easyHarvest.hoeArea = v)))
+				toggle("easy_harvest", "require_hoe", d.easyHarvest.requireHoe, () -> c.easyHarvest.requireHoe, v -> c.easyHarvest.requireHoe = v)))
 			.group(section("hand_restock", () -> c.handRestock.enabled, v -> c.handRestock.enabled = v,
 				toggle("hand_restock", "tools_and_weapons", d.handRestock.toolsAndWeapons, () -> c.handRestock.toolsAndWeapons, v -> c.handRestock.toolsAndWeapons = v),
 				toggle("hand_restock", "from_hotbar", d.handRestock.fromHotbar, () -> c.handRestock.fromHotbar, v -> c.handRestock.fromHotbar = v)))
@@ -82,12 +81,6 @@ public final class ConfigScreen {
 			.name(Component.translatable("quietcomforts.category.tweaks"))
 			.tooltip(Component.translatable("quietcomforts.category.tweaks.desc"))
 			.option(feature("sturdy_farmland", () -> c.sturdyFarmland.enabled, v -> c.sturdyFarmland.enabled = v))
-			.group(section("rain_boost", () -> c.rainBoost.enabled, v -> c.rainBoost.enabled = v,
-				slider("rain_boost", "chance", d.rainBoost.chance, 1, 50, () -> c.rainBoost.chance, v -> c.rainBoost.chance = v)))
-			.group(section("cozy_campfires", () -> c.cozyCampfires.enabled, v -> c.cozyCampfires.enabled = v,
-				slider("cozy_campfires", "radius", d.cozyCampfires.radius, 4, 32, () -> c.cozyCampfires.radius, v -> c.cozyCampfires.radius = v),
-				toggle("cozy_campfires", "heal_animals", d.cozyCampfires.healAnimals, () -> c.cozyCampfires.healAnimals, v -> c.cozyCampfires.healAnimals = v),
-				toggle("cozy_campfires", "hide_particles", d.cozyCampfires.hideParticles, () -> c.cozyCampfires.hideParticles, v -> c.cozyCampfires.hideParticles = v)))
 			.build();
 
 		ConfigCategory fixes = ConfigCategory.createBuilder()
@@ -166,15 +159,6 @@ public final class ConfigScreen {
 			.description(description(feature, key))
 			.binding(def, get, set)
 			.controller(TickBoxControllerBuilder::create)
-			.build();
-	}
-
-	private static Option<Integer> slider(String feature, String key, int def, int min, int max, Supplier<Integer> get, Consumer<Integer> set) {
-		return Option.<Integer>createBuilder()
-			.name(name(feature, key))
-			.description(description(feature, key))
-			.binding(def, get, set)
-			.controller(opt -> IntegerSliderControllerBuilder.create(opt).range(min, max).step(1))
 			.build();
 	}
 
