@@ -9,7 +9,7 @@ Small comforts, light gameplay tweaks, and a few fixes and performance features 
 file, `config/quietcomforts.json`, the same for every world.
 
 **Comforts**
-- **Easy Harvest**: right-click ripe crops to harvest and replant; better hoes harvest an area.
+- **Easy Harvest**: right-click ripe crops to harvest and replant.
 - **Hand Restock**: using up the last item in your hand pulls the same item in from your inventory.
 - **Inventory Sorting**: a button (or middle-click) sorts a container or your inventory.
 - **Trash Can**: a button by your inventory deletes the held stack, with an undo until you close the screen.
@@ -22,8 +22,6 @@ file, `config/quietcomforts.json`, the same for every world.
 
 **Tweaks**
 - **Sturdy Farmland**: jumping on farmland doesn't trample it.
-- **Rain Boosts Growth**: plants grow faster in the rain.
-- **Cozy Campfires**: a lit campfire nearby gives Regeneration.
 
 **Fixes & Performance**
 - **Merge XP Orbs**: nearby orbs merge and are collected instantly.

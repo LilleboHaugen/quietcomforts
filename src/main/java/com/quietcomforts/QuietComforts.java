@@ -1,7 +1,6 @@
 package com.quietcomforts;
 
 import com.quietcomforts.config.ConfigManager;
-import com.quietcomforts.feature.CozyCampfires;
 import com.quietcomforts.feature.EasyHarvest;
 import com.quietcomforts.feature.HandRestock;
 import com.quietcomforts.feature.HigherAttributeLimits;
@@ -29,7 +28,6 @@ public final class QuietComforts implements ModInitializer {
 		PortalMemory.init();
 		HandRestock.init();
 		EasyHarvest.init();
-		CozyCampfires.init();
 		InventorySorting.init();
 		TrashCan.init();
 		if (Boolean.getBoolean("quietcomforts.audit")) {

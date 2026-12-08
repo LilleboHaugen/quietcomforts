@@ -19,10 +19,8 @@ public final class QcConfig {
 	// One field per feature; the settings screen puts each in its tab (Comforts, Tweaks, Fixes & Performance).
 	public Toggle sturdyFarmland = new Toggle();
 	public EasyHarvest easyHarvest = new EasyHarvest();
-	public RainBoost rainBoost = new RainBoost();
 	public Toggle quickLeafDecay = new Toggle();
 	public Toggle portalMemory = new Toggle();
-	public CozyCampfires cozyCampfires = new CozyCampfires();
 	public TidyDespawning tidyDespawning = new TidyDespawning();
 	public Toggle mergeXpOrbs = new Toggle();
 	public AttributeLimits attributeLimits = new AttributeLimits();
@@ -46,21 +44,6 @@ public final class QcConfig {
 	public static final class EasyHarvest {
 		public boolean enabled = false;
 		public boolean requireHoe = false;
-		/** Better hoes also harvest the crops around the one you click. */
-		public boolean hoeArea = true;
-	}
-
-	public static final class RainBoost {
-		public boolean enabled = false;
-		/** 1-in-N chance per random tick of an extra growth step while it rains on the plant. */
-		public int chance = 10;
-	}
-
-	public static final class CozyCampfires {
-		public boolean enabled = false;
-		public int radius = 16;
-		public boolean healAnimals = true;
-		public boolean hideParticles = true;
 	}
 
 	public static final class TidyDespawning {

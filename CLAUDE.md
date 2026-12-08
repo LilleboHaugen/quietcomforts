@@ -25,10 +25,8 @@ gameplay changes) and **Fixes & Performance** (vanilla annoyances, lag, limits).
 |---|---|---|---|
 | Sturdy Farmland | Tweaks | `sturdyFarmland` | mixin/FarmlandBlockMixin |
 | Easy Harvest | Comforts | `easyHarvest` | feature/EasyHarvest, tags in `data/quietcomforts/tags/*/easy_harvest/` |
-| Rain Boosts Growth | Tweaks | `rainBoost` | feature/RainBoost, mixin/rain/* |
 | Quick Leaf Decay | Comforts | `quickLeafDecay` | feature/QuickLeafDecay (+ pop packet), mixin/ServerLevelMixin, client feature/LeafPopClient (animation), client mixin/LevelRendererMixin (mesh-live signal) |
 | Portal Memory | Fixes | `portalMemory` | feature/PortalMemory, mixin/NetherPortalBlockMixin |
-| Cozy Campfires | Tweaks | `cozyCampfires` | feature/CozyCampfires |
 | Tidy Despawning | Fixes | `tidyDespawning` | feature/despawn/*, mixin/MobMixin (+ related spawner/enderman mixins) |
 | Merge XP Orbs | Fixes | `mergeXpOrbs` | feature/XpOrbMerging, mixin/ExperienceOrbMixin |
 | Higher Attribute Limits | Fixes | `attributeLimits` | feature/HigherAttributeLimits |
@@ -66,5 +64,5 @@ Ids that are saved or sent (attachments, packets, tags, config field names) are 
 config field means bumping `QcConfig.CURRENT_VERSION` and migrating in `ConfigManager.sanitize`. Note changes in
 `CHANGELOG.md`. To test in game, bump `version` in `gradle.properties`, then:
 ```bash
-P="$HOME/Library/Application Support/ModrinthApp/profiles/Vanilla Reimagined/mods"; rm "$P"/quietcomforts-*.jar; cp build/libs/quietcomforts-<version>.jar "$P/"
+P="$HOME/Library/Application Support/ModrinthApp/profiles/Second Nature/mods"; rm "$P"/quietcomforts-*.jar; cp build/libs/quietcomforts-<version>.jar "$P/"
 ```

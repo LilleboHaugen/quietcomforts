@@ -20,15 +20,7 @@
 		"ServerLevelMixin",
 		"ServerPlayerMixin",
 		"TrialSpawnerMixin",
-		"TrialSpawnerStateDataAccessor",
-		"rain.BambooSaplingBlockMixin",
-		"rain.BambooStalkBlockMixin",
-		"rain.CocoaBlockMixin",
-		"rain.CropBlockMixin",
-		"rain.SaplingBlockMixin",
-		"rain.StemBlockMixin",
-		"rain.SugarCaneBlockMixin",
-		"rain.SweetBerryBushBlockMixin"
+		"TrialSpawnerStateDataAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1
